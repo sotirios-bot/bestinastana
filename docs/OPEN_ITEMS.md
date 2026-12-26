@@ -11,7 +11,6 @@ Each item names the env var or config value that holds its placeholder.
 | YouTube channel for the latest videos | `youtubeChannelId` in `config/cities/astana.ts` | Set: `UCK4EnudP5S-q_ckj2OJONHQ` (@bestinkz). New uploads show on the site within the hour |
 | YouTube and TikTok links | `social.*` | Set: @bestinkz |
 | Partner link in the footer (Mytheon Technologies) | `partner.url` in `config/cities/astana.ts` | Set: https://www.mytheon.co/ |
-| Texts about the videos. They say "around Astana", but the channel's newest videos are from Almaty | `home.channelLead`, `videos.lead` and `videos.metaDescription` in `messages/` | Owner to decide: post Astana videos before launch, or say "around Kazakhstan" |
 | Instagram and newsletter links | `social.*` | TBD |
 | Google Tag Manager | `gtmId` | Set: `GTM-M4KFVL9J`. It loads on every page. There is no cookie banner: visitors can turn analytics off on the Privacy page |
 | GA4 | `ga4Id` | TBD: add GA4 as a tag inside the container |
