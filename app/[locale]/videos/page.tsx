@@ -38,7 +38,7 @@ export default async function VideosPage() {
       <div className={`${container} py-14`}>
         {videos.length ? <VideoGrid videos={videos} locale={locale} watchLabel={t("videos.watchOnYoutube")} dates={false} /> : <p className="text-lg">{t("videos.empty")}</p>}
         {city.social.youtube && (
-          <div className="mt-10">
+          <div className="mt-10 flex justify-center">
             <a href={city.social.youtube} target="_blank" rel="noopener" className={`${btn.primary} px-6 py-3 text-lg`}>
               <SocialIcon network="youtube" className="h-6 w-6 shrink-0" />
               {/* On phones the text takes two lines, broken where the translation says. */}
