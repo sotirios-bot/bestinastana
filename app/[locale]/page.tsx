@@ -31,7 +31,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={website(city, t("meta.description"), LANGUAGE_TAG[locale])} />
-      <Hero t={t} href={href} latest={latest ?? null} youtube={city.social.youtube} subscribe={subscribe} channelName={city.channelName} />
+      <Hero t={t} href={href} latest={latest ?? null} youtube={city.social.youtube} subscribe={subscribe} channelName={city.channelName} channelHandle={city.channelHandle} />
 
       <Section id="guides" tone="cream" emoji="🗺️" eyebrow={t("home.guidesEyebrow")} title={t("home.guidesTitle")} lead={t("home.guidesLead")}>
         <GuideCards t={t} href={href} />
