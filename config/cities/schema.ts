@@ -15,7 +15,7 @@ export const cityConfigSchema = z
   .object({
     slug: z.string().regex(/^[a-z][a-z0-9]*$/, "Lowercase letters/digits only (used as a route segment)"),
     name: z.string().min(1),
-    /** The city's name in other languages (e.g. ru: "Алматы"). Falls back to `name`. */
+    /** The city's name in other languages (e.g. ru: "Астана"). Falls back to `name`. */
     localNames: z.partialRecord(z.enum(SUPPORTED_LOCALES), z.string().min(1)).default({}),
     brandName: z.string().min(1),
     /** Production apex domain, without protocol or www. */

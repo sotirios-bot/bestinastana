@@ -15,7 +15,7 @@ export async function getLocale(): Promise<Locale> {
 }
 
 /**
- * Translator for the current language. `{city}` (in that language, e.g. "Алматы")
+ * Translator for the current language. `{city}` (in that language, e.g. "Астана")
  * and `{brandName}` are filled in automatically, so copy never hard-codes a city name.
  */
 export async function getT(): Promise<Translator> {

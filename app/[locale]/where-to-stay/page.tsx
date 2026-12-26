@@ -12,6 +12,7 @@ import { GUIDES_CHECKED, guidesText, neighbourhoodList, OTHER_AREAS, PHOTOS, STA
 import { getHref } from "@/lib/city/links";
 import { getCity, getLocale, getT } from "@/lib/city/server";
 import { LANGUAGE_TAG, withColon } from "@/lib/i18n/locales";
+import { typeset } from "@/lib/i18n/typeset";
 import { pageAlternates } from "@/lib/seo/alternates";
 import { breadcrumbs, guideJsonLd } from "@/lib/seo/jsonld";
 import { mapLabels } from "@/lib/ui/guide";
@@ -51,7 +52,7 @@ export default async function WhereToStayPage() {
           ...guideJsonLd(city, { path: href(PATH), title: page.title, description: page.metaDescription, language: LANGUAGE_TAG[locale], checked: GUIDES_CHECKED }),
         ]}
       />
-      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🛏️" title={page.title} lead={page.lead} photo={PHOTOS["golden-square"]} photoAlt={stay[0]?.name}>
+      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🛏️" title={page.title} lead={page.lead} photo={PHOTOS["left-bank"]} photoAlt={stay[0]?.name}>
         <QuickLinks label={t("guide.onThisPage")} items={stay.map((a, i) => ({ href: `#area-${a.slug}`, label: `${i + 1}. ${a.name}` }))} />
       </PageHero>
 
@@ -65,8 +66,8 @@ export default async function WhereToStayPage() {
           title={page.mapTitle}
           labels={mapLabels(t)}
           transit
-          center={{ lat: 43.225, lng: 76.975 }}
-          zoom={12}
+          center={{ lat: 51.12, lng: 71.45 }}
+          zoom={11}
         />
       </Section>
 
@@ -81,7 +82,7 @@ export default async function WhereToStayPage() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-2xl">{a.name}</h3>
                 {a.tagline && <p className="mt-1 font-bold text-coral-700">{a.tagline}</p>}
-                <p className="mt-3 text-lg">{a.comment}</p>
+                <p className="mt-3 text-lg">{typeset(a.comment)}</p>
                 <p className="mt-3 rounded-2xl bg-cream px-4 py-3">
                   <span className="font-extrabold">{withColon(t("guide.bestFor"), locale)}</span>
                   {a.bestFor}
@@ -91,7 +92,7 @@ export default async function WhereToStayPage() {
                     <p className="text-xs font-extrabold uppercase tracking-widest text-coral-700">{t("guide.pros")}</p>
                     <ul className="mt-2 space-y-1.5">
                       {a.pros.map((p) => (
-                        <li key={p} className="flex gap-2"><ThumbsUp className="mt-0.5 h-4 w-4 shrink-0 text-coral-700" aria-hidden="true" /><span>{p}</span></li>
+                        <li key={p} className="flex gap-2"><ThumbsUp className="mt-0.5 h-4 w-4 shrink-0 text-coral-700" aria-hidden="true" /><span>{typeset(p)}</span></li>
                       ))}
                     </ul>
                   </div>
@@ -99,7 +100,7 @@ export default async function WhereToStayPage() {
                     <p className="text-xs font-extrabold uppercase tracking-widest text-navy-300">{t("guide.cons")}</p>
                     <ul className="mt-2 space-y-1.5">
                       {a.cons.map((p) => (
-                        <li key={p} className="flex gap-2"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-navy-300" aria-hidden="true" /><span>{p}</span></li>
+                        <li key={p} className="flex gap-2"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-navy-300" aria-hidden="true" /><span>{typeset(p)}</span></li>
                       ))}
                     </ul>
                   </div>
@@ -121,7 +122,7 @@ export default async function WhereToStayPage() {
           {others.map((a) => (
             <li key={a.slug} id={`area-${a.slug}`} className="scroll-mt-24 rounded-[var(--radius-card)] border border-line bg-white p-5 shadow-[var(--shadow-soft)]">
               <h3 className="text-xl">{a.name}</h3>
-              <p className="mt-2">{a.note}</p>
+              <p className="mt-2">{typeset(a.note)}</p>
               <p className="mt-3 text-sm">
                 <span className="font-extrabold">{withColon(t("guide.bestFor"), locale)}</span>
                 {a.bestFor}

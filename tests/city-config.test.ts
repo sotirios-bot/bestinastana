@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CITY } from "@/config/cities";
-import almaty from "@/config/cities/almaty";
+import astana from "@/config/cities/astana";
 import { cityConfigSchema, defineCity } from "@/config/cities/schema";
 
 describe("city config", () => {
@@ -9,19 +9,19 @@ describe("city config", () => {
   });
 
   it("gives the city's name in each of its languages", () => {
-    for (const l of almaty.locales) if (l !== almaty.defaultLocale) expect(almaty.localNames[l], l).toBeTruthy();
+    for (const l of astana.locales) if (l !== astana.defaultLocale) expect(astana.localNames[l], l).toBeTruthy();
   });
 
-  it("Almaty matches the brief", () => {
-    expect(almaty).toMatchObject({
-      slug: "almaty",
-      domain: "bestinalmaty.com",
+  it("Astana matches the brief", () => {
+    expect(astana).toMatchObject({
+      slug: "astana",
+      domain: "bestinastana.com",
       defaultLocale: "en",
       locales: ["en", "ru", "zh"],
       currency: "KZT",
       timezone: "Asia/Almaty",
-      brandColor: "#FEC50C",
-      accentColor: "#0B1F33",
+      brandColor: "#FF8A3D",
+      accentColor: "#2D1320",
       legalEntity: {
         name: "XYZ Lab Pte. Ltd.",
         registration: "UEN 202210553G",
@@ -30,19 +30,19 @@ describe("city config", () => {
         email: "hello@xyzlab.com",
       },
     });
-    expect(CITY).toBe(almaty);
+    expect(CITY).toBe(astana);
   });
 
   it("rejects bad configs with a readable error", () => {
-    expect(() => defineCity({ ...almaty, slug: "Bad Slug" })).toThrow(/slug/);
-    expect(() => defineCity({ ...almaty, locales: ["ru"] })).toThrow(/defaultLocale/);
-    expect(() => defineCity({ ...almaty, bounds: [77, 43, 76, 44] })).toThrow(/bounds/);
-    expect(() => defineCity({ ...almaty, map: { ...almaty.map, center: [10, 10] } })).toThrow(/inside bounds/);
-    expect(() => defineCity({ ...almaty, brandColor: "yellow" })).toThrow();
+    expect(() => defineCity({ ...astana, slug: "Bad Slug" })).toThrow(/slug/);
+    expect(() => defineCity({ ...astana, locales: ["ru"] })).toThrow(/defaultLocale/);
+    expect(() => defineCity({ ...astana, bounds: [72, 51, 71, 52] })).toThrow(/bounds/);
+    expect(() => defineCity({ ...astana, map: { ...astana.map, center: [10, 10] } })).toThrow(/inside bounds/);
+    expect(() => defineCity({ ...astana, brandColor: "yellow" })).toThrow();
   });
 
   it("takes our WhatsApp number as digits with the country code", () => {
-    expect(defineCity({ ...almaty, whatsapp: "77012345678" }).whatsapp).toBe("77012345678");
-    expect(() => defineCity({ ...almaty, whatsapp: "+7 701 234 56 78" })).toThrow(/Digits only/);
+    expect(defineCity({ ...astana, whatsapp: "77012345678" }).whatsapp).toBe("77012345678");
+    expect(() => defineCity({ ...astana, whatsapp: "+7 701 234 56 78" })).toThrow(/Digits only/);
   });
 });

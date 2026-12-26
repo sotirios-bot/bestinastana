@@ -2,18 +2,19 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { EmojiBubble } from "@/components/ui/Section";
-import { SECTION_EXTRAS } from "@/content/almaty/guides";
+import { SECTION_EXTRAS } from "@/content/astana/guides";
 import type { GuideSection } from "@/content/types";
 import type { Translator } from "@/lib/i18n/messages";
 
 /** The emoji for each section id of the First-time and Getting around pages. */
 export const SECTION_EMOJI: Record<string, string> = {
   arrival: "✈️",
-  mountains: "🏔️",
+  cold: "🧣",
   food: "🍲",
   places: "📍",
   taxis: "🚕",
-  "cable-cars": "🚡",
+  lrt: "🚈",
+  buses: "🚌",
   airport: "✈️",
   trains: "🚆",
 };
@@ -46,14 +47,16 @@ export function GuideSections({ sections, t, href }: { sections: GuideSection[];
               <ul className="mt-5 flex flex-wrap gap-2">
                 {links.map((l) => {
                   const text = "label" in l ? t(l.label) : l.name;
+                  // A path with a `site` is a page of a sister site, in the same language.
+                  const url = "url" in l ? l.url : l.site ? l.site + href(l.path) : null;
                   return (
                     <li key={"url" in l ? l.url : l.path}>
-                      {"url" in l ? (
-                        <a href={l.url} target="_blank" rel="noopener nofollow" className={CHIP}>
+                      {url ? (
+                        <a href={url} target="_blank" rel={"url" in l ? "noopener nofollow" : "noopener"} className={CHIP}>
                           {text} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : (
-                        <Link href={href(l.path)} className={CHIP}>
+                        <Link href={href((l as { path: string }).path)} className={CHIP}>
                           {text} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                       )}

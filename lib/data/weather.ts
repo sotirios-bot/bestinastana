@@ -6,7 +6,7 @@ import { cacheLife } from "next/cache";
  * under CC BY 4.0, credited on the card). Their terms ask for an identifying
  * User-Agent and for responses to be cached, hence the 30-minute cache.
  */
-const UA = "bestinalmaty.com https://bestinalmaty.com";
+const UA = "bestinastana.com https://bestinastana.com";
 
 export interface WeatherNow {
   tempC: number;
@@ -15,7 +15,7 @@ export interface WeatherNow {
 }
 
 export interface ForecastDay {
-  /** YYYY-MM-DD in Almaty time. */
+  /** YYYY-MM-DD in Astana time. */
   date: string;
   minC: number;
   maxC: number;

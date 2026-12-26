@@ -14,7 +14,7 @@ export interface NeighbourhoodSeed {
   bestFor: string;
 }
 
-/** The "About Almaty" card on the homepage. Every figure carries its source. */
+/** The "About Astana" card on the homepage. Every figure carries its source. */
 export interface CityFacts {
   population: { value: string; asOf: string; source: string };
   area: { value: string; source: string };
@@ -54,10 +54,10 @@ export interface Source {
  */
 export interface SpotData {
   id: string;
-  kind: "city" | "mountains" | "trip";
+  kind: "city" | "trip";
   lat?: number;
   lng?: number;
-  /** English search text for maps and tour sites, e.g. "Charyn Canyon". */
+  /** English search text for maps and tour sites, e.g. "Lake Burabay". */
   query: string;
   /** Our neighbourhood page for the area around it. */
   area?: string;
@@ -130,7 +130,7 @@ export interface GuidesText {
 
 /** A free-licensed photo saved in public/photos (credit shown on the image, unless its licence needs none). */
 export interface Photo {
-  /** Path under public, e.g. "/photos/kok-tobe.jpg". */
+  /** Path under public, e.g. "/photos/baiterek.jpg". */
   src: string;
   /** Author, as the licence asks. */
   credit: string;

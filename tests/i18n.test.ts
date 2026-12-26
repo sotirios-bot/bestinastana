@@ -23,10 +23,11 @@ describe("i18n", () => {
 
   it("keeps names, numbers with units and Russian short words on one line", () => {
     expect(typeset("Best in Kazakhstan")).toBe("Best\u00a0in\u00a0Kazakhstan");
-    expect(typeset("highs of 28–31 °C, 15.4 km, 40 minutes")).toBe("highs of 28–31\u00a0°C, 15.4\u00a0km, 40 minutes");
+    expect(typeset("highs of 28–31 °C, 15.4 km, 40 minutes")).toBe("highs of 28–\u206031\u00a0°C, 15.4\u00a0km, 40 minutes");
     expect(typeset("Отправить заявку в WhatsApp")).toBe("Отправить заявку в\u00a0WhatsApp");
-    expect(typeset("Almaty-2, YouTube-канала, Tamgaly-Tas")).toBe("Almaty\u20112, YouTube\u2011канала, Tamgaly-Tas");
-    const once = typeset("Поездки на день из Алматы и обратно");
+    expect(typeset("327 000 человек, 20-летие")).toBe("327\u00a0000 человек, 20\u2011летие");
+    expect(typeset("Astana-1, YouTube-канала, Khan-Shatyr")).toBe("Astana\u20111, YouTube\u2011канала, Khan-Shatyr");
+    const once = typeset("Поездки на день из Астаны и обратно");
     expect(typeset(once)).toBe(once);
   });
 

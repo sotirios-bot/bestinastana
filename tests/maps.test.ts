@@ -1,36 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { BOOKING_PLATFORMS, SPOTS } from "@/content/almaty/guides";
+import { BOOKING_PLATFORMS, SPOTS } from "@/content/astana/guides";
 import { googleDirectionsUrl, twoGisDirectionsUrl } from "@/lib/ui/maps";
 
 describe("directions links", () => {
-  const medeu = { lat: 43.157903, lng: 77.05648 };
+  const baiterek = { lat: 51.12823, lng: 71.430542 };
 
   it("Google Maps: destination only, so it starts from the visitor", () => {
-    expect(googleDirectionsUrl(medeu)).toBe("https://www.google.com/maps/dir/?api=1&destination=43.157903%2C77.05648");
-    expect(googleDirectionsUrl("Green Bazaar, Almaty")).toBe("https://www.google.com/maps/dir/?api=1&destination=Green%20Bazaar%2C%20Almaty");
+    expect(googleDirectionsUrl(baiterek)).toBe("https://www.google.com/maps/dir/?api=1&destination=51.12823%2C71.430542");
+    expect(googleDirectionsUrl("Khan Shatyr, Astana")).toBe("https://www.google.com/maps/dir/?api=1&destination=Khan%20Shatyr%2C%20Astana");
   });
 
   it("2GIS: empty start, then longitude,latitude", () => {
-    expect(twoGisDirectionsUrl(medeu)).toBe("https://2gis.kz/almaty/directions/points/%7C77.05648%2C43.157903");
-    expect(twoGisDirectionsUrl("Green Bazaar, Almaty")).toBe("https://2gis.kz/almaty/search/Green%20Bazaar%2C%20Almaty");
+    expect(twoGisDirectionsUrl(baiterek)).toBe("https://2gis.kz/astana/directions/points/%7C71.430542%2C51.12823");
+    expect(twoGisDirectionsUrl("Khan Shatyr, Astana")).toBe("https://2gis.kz/astana/search/Khan%20Shatyr%2C%20Astana");
   });
 });
 
 describe("booking links", () => {
   it("plain https links with no tracking codes", () => {
     for (const p of BOOKING_PLATFORMS) {
-      const url = new URL(p.url("Charyn Canyon"));
+      const url = new URL(p.url("Lake Burabay"));
       expect(url.protocol).toBe("https:");
       expect(url.href, p.key).not.toMatch(/partner|aff|aid=|pid=|mcid|utm_/i);
     }
   });
 
-  it("searches for the trip where the site has a search link, else opens its Almaty page", () => {
+  it("searches for the trip where the site has a search link, else opens its Astana page", () => {
     const search = ["getyourguide", "viator", "tripadvisor"];
     for (const p of BOOKING_PLATFORMS) {
-      const href = p.url("Charyn Canyon");
-      if (search.includes(p.key)) expect(href, p.key).toMatch(/Charyn(%20|\+)Canyon/);
-      else expect(href.toLowerCase(), p.key).toContain("almaty");
+      const href = p.url("Lake Burabay");
+      if (search.includes(p.key)) expect(href, p.key).toMatch(/Lake(%20|\+)Burabay/);
+      else expect(href.toLowerCase(), p.key).toContain("astana");
     }
   });
 

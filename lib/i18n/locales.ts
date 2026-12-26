@@ -14,7 +14,7 @@ export function withColon(label: string, locale: Locale): string {
   return locale === "zh" ? `${label}：` : `${label}: `;
 }
 
-/** The city's name in a language (e.g. "Алматы"), else its English name. */
+/** The city's name in a language (e.g. "Астана"), else its English name. */
 export function cityNameFor(city: Pick<CityConfig, "name" | "localNames">, locale: Locale): string {
   return city.localNames?.[locale] ?? city.name;
 }

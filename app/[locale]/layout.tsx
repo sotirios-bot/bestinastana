@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FEC50C",
+  themeColor: "#FF8A3D",
 };
 
 /** The year for the footer, fixed at render time and refreshed daily. */

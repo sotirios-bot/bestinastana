@@ -1,3 +1,5 @@
+import { CITY } from "@/config/cities";
+
 /** Google Maps link for a point ("Show on map", directions). */
 export function googleMapsUrl(lat: number, lng: number): string {
   return `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
@@ -21,7 +23,7 @@ export function googleDirectionsUrl(to: Point | string): string {
  * the link opens the 2GIS app when it is installed. Without coordinates, a
  * 2GIS search for the place.
  */
-export function twoGisDirectionsUrl(to: Point | string, citySlug = "almaty"): string {
+export function twoGisDirectionsUrl(to: Point | string, citySlug: string = CITY.slug): string {
   if (typeof to === "string") return `https://2gis.kz/${citySlug}/search/${encodeURIComponent(to)}`;
   return `https://2gis.kz/${citySlug}/directions/points/%7C${to.lng}%2C${to.lat}`;
 }

@@ -1,8 +1,8 @@
-import almaty from "./almaty";
+import astana from "./astana";
 import type { CityConfig } from "./schema";
 
 /** The site's city and settings. One city per deployment. */
-export const CITY: CityConfig = almaty;
+export const CITY: CityConfig = astana;
 
 /** Kept as a list for the database sync, which mirrors config into the cities table. */
 export const CITIES: readonly CityConfig[] = [CITY];

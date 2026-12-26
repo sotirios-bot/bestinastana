@@ -37,7 +37,7 @@ function highlight(markers: Map<string, google.maps.marker.AdvancedMarkerElement
 
 /**
  * The guide map: numbered pins that match the numbered cards on the page, a
- * list beside the map, and switches for each group (and for metro and bus
+ * list beside the map, and switches for each group (and for LRT and bus
  * lines). Names show on the map once zoomed in (or always, for a few places
  * far apart). Loads only when scrolled near. Without an API key Google still draws
  * the map in its development mode (dimmed, watermarked): fine for a preview.
@@ -47,7 +47,7 @@ export function GuideMap({ items, groups, title, labels, transit = false, center
   groups: MapGroup[];
   title: string;
   labels: { list: string; details: string; directions: string; transit: string; preview: string };
-  /** Offer a switch for Google's metro and bus lines. */
+  /** Offer a switch for Google's LRT and bus lines. */
   transit?: boolean;
   center: { lat: number; lng: number };
   zoom?: number;
@@ -219,7 +219,7 @@ export function GuideMap({ items, groups, title, labels, transit = false, center
               onClick={() => setShowTransit((v) => !v)}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-bold shadow-sm ring-1 transition ${showTransit ? "bg-navy text-white ring-navy" : "bg-white ring-navy/10"}`}
             >
-              <span aria-hidden="true">🚇</span> {labels.transit}
+              <span aria-hidden="true">🚈</span> {labels.transit}
             </button>
           )}
         </div>

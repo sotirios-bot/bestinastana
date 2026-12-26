@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { Section } from "@/components/ui/Section";
 import type { Locale } from "@/config/cities/schema";
-import { BUSES, METRO, TRANSIT_APPS, type MetroStation } from "@/content/almaty/transit";
+import { BUSES, METRO, TRANSIT_APPS, type MetroStation } from "@/content/astana/transit";
 import type { Translator } from "@/lib/i18n/messages";
 
 const tx = (t: { en: string; ru: string; zh: string }, locale: Locale) => (locale === "ru" ? t.ru : locale === "zh" ? t.zh : t.en);
@@ -13,7 +13,13 @@ function names(s: MetroStation, locale: Locale): [string, string | null] {
   return [s.en, s.ru];
 }
 
-/** The metro line, the bus routes visitors use most and the apps: the homepage section and the Getting around page. */
+/** Stations in one row on wide screens: the 18 stations of the LRT make two rows. */
+const PER_ROW = 9;
+
+/**
+ * The LRT line, the bus routes visitors use most and the apps: the homepage section and the Getting around page.
+ * Astana has an LRT in place of a metro. The names METRO, MetroStation and MetroBuses match Best in Almaty's, so a fix there can be copied over.
+ */
 export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
   const last = METRO.stations.length - 1;
   return (
@@ -21,7 +27,7 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
       <ul className="flex flex-wrap gap-2">
         {[
           { e: "🕕", text: t("transit.hours", { hours: METRO.hours }) },
-          { e: "🚇", text: t("transit.stations", { n: METRO.stations.length, km: new Intl.NumberFormat(locale).format(METRO.lengthKm) }) },
+          { e: "🚈", text: t("transit.stations", { n: METRO.stations.length, km: new Intl.NumberFormat(locale).format(METRO.lengthKm) }) },
           { e: "💳", text: t("transit.pay") },
         ].map((f) => (
           <li key={f.e} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold shadow-sm">
@@ -31,20 +37,22 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
       </ul>
 
       <div className="rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-8">
-        <h3 className="flex items-center gap-3 text-2xl">
-          <span className="inline-flex h-9 items-center rounded-full bg-coral px-3 text-base font-extrabold">M1</span>
+        <h3 className="flex flex-wrap items-center gap-3 text-2xl">
+          <span className="inline-flex h-9 items-center rounded-full bg-coral px-3 text-base font-extrabold">LRT</span>
           {t("transit.lineTitle")}
+          <span className="rounded-full bg-yellow px-2 text-xs font-extrabold">{t("transit.new")}</span>
         </h3>
-        {/* Wide screens: the line left to right. */}
-        <ol className="relative mt-8 hidden grid-cols-12 md:grid" aria-label={t("transit.lineTitle")}>
-          <span aria-hidden="true" className="absolute left-[4.17%] right-[4.17%] top-[4.625rem] h-2 rounded-full bg-coral" />
+        {/* Wide screens: the line left to right, in two rows. Each station draws its own piece of the line. */}
+        <ol className="mt-8 hidden grid-cols-9 gap-y-6 md:grid" aria-label={t("transit.lineTitle")}>
           {METRO.stations.map((s, i) => {
             const [name, local] = names(s, locale);
             const end = i === 0 || i === last;
+            const above = (i % PER_ROW) % 2 === 0;
             return (
               <li key={s.en} className="relative flex flex-col items-center text-center">
+                <span aria-hidden="true" className={`absolute top-[4.625rem] h-2 bg-coral ${i === 0 ? "left-1/2" : "left-0"} ${i === last ? "right-1/2" : "right-0"}`} />
                 <div className="flex h-16 flex-col justify-end px-1 pb-2">
-                  {i % 2 === 0 && (
+                  {above && (
                     <>
                       <span className="text-sm font-extrabold leading-tight">{name}</span>
                       {local && <span className="text-[11px] leading-tight text-navy-300">{local}</span>}
@@ -53,13 +61,12 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
                 </div>
                 <span aria-hidden="true" className={`relative z-10 rounded-full border-4 border-coral bg-white ${end ? "h-7 w-7" : "h-5 w-5"} ${end ? "mt-0" : "mt-1"}`} />
                 <div className="flex min-h-16 flex-col justify-start px-1 pt-2">
-                  {i % 2 === 1 && (
+                  {!above && (
                     <>
                       <span className="text-sm font-extrabold leading-tight">{name}</span>
                       {local && <span className="text-[11px] leading-tight text-navy-300">{local}</span>}
                     </>
                   )}
-                  {s.opened === 2026 && <span className="mx-auto mt-1 rounded-full bg-yellow px-2 text-[11px] font-extrabold">{t("transit.new")}</span>}
                   {s.near && <span className="mt-1 text-[11px] font-bold leading-tight text-coral-700">{tx(s.near, locale)}</span>}
                 </div>
               </li>
@@ -75,9 +82,9 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
               <li key={s.en} className="relative flex items-start gap-4">
                 <span aria-hidden="true" className="relative z-10 mt-0.5 h-5 w-5 shrink-0 rounded-full border-4 border-coral bg-white" />
                 <span>
-                  <span className="font-extrabold">{name}</span>
-                  {local && <span className="ml-2 text-sm text-navy-300">{local}</span>}
-                  {s.opened === 2026 && <span className="ml-2 rounded-full bg-yellow px-2 text-xs font-extrabold">{t("transit.new")}</span>}
+                  {/* Each name stays whole; a long pair breaks between the two. */}
+                  <span className="mr-1 whitespace-nowrap font-extrabold">{name}</span>{" "}
+                  {local && <span className="whitespace-nowrap text-sm text-navy-300">{local}</span>}
                   {s.near && <span className="block text-sm font-bold text-coral-700">{tx(s.near, locale)}</span>}
                 </span>
               </li>
@@ -132,7 +139,7 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
 /** Homepage section around the transit guide. */
 export function MetroBuses({ t, locale, more }: { t: Translator; locale: Locale; more: { href: string; label: string } }) {
   return (
-    <Section id="metro" tone="coral" emoji="🚇" eyebrow={t("transit.eyebrow")} title={t("transit.title")} lead={t("transit.lead")} more={more}>
+    <Section id="transit" tone="coral" emoji="🚈" eyebrow={t("transit.eyebrow")} title={t("transit.title")} lead={t("transit.lead")} more={more}>
       <TransitGuide t={t} locale={locale} />
     </Section>
   );

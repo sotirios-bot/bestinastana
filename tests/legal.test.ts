@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import almaty from "@/config/cities/almaty";
+import astana from "@/config/cities/astana";
 import { typeset } from "@/lib/i18n/typeset";
 import { fillTemplate, legalVariables, prepareLegal } from "@/lib/legal/prepare";
 
@@ -10,7 +10,7 @@ const read = (doc: string) => readFileSync(`content/legal/en/${doc}.md`, "utf8")
 describe("legal drafts", () => {
   it("only use known placeholders and name the company that runs the site", () => {
     for (const doc of DOCS) {
-      const { title, body } = prepareLegal(read(doc), almaty, doc);
+      const { title, body } = prepareLegal(read(doc), astana, doc);
       expect(title).toBeTruthy();
       expect(body).not.toMatch(/\{\{/);
       expect(body).toContain("**XYZ Lab Pte. Ltd.** (UEN 202210553G)");
@@ -18,10 +18,10 @@ describe("legal drafts", () => {
   });
 
   it("give the company's address and email to reach us", () => {
-    expect(legalVariables(almaty)).toMatchObject({ entityAddress: typeset(almaty.legalEntity.address), entityEmail: "hello@xyzlab.com" });
+    expect(legalVariables(astana)).toMatchObject({ entityAddress: typeset(astana.legalEntity.address), entityEmail: "hello@xyzlab.com" });
     for (const doc of DOCS) {
-      const { body } = prepareLegal(read(doc), almaty, doc);
-      expect(body).toContain(`${typeset(almaty.legalEntity.address)}. Email: hello@xyzlab.com.`);
+      const { body } = prepareLegal(read(doc), astana, doc);
+      expect(body).toContain(`${typeset(astana.legalEntity.address)}. Email: hello@xyzlab.com.`);
     }
   });
 
@@ -30,8 +30,8 @@ describe("legal drafts", () => {
   });
 
   it("block publishing approved texts that still hold lawyer notes", () => {
-    expect(() => prepareLegal(read("privacy"), { ...almaty, legalDraft: false }, "privacy")).toThrow(/lawyer notes/);
-    expect(() => prepareLegal("# T\n\nClean text.", { ...almaty, legalDraft: false }, "x")).not.toThrow();
+    expect(() => prepareLegal(read("privacy"), { ...astana, legalDraft: false }, "privacy")).toThrow(/lawyer notes/);
+    expect(() => prepareLegal("# T\n\nClean text.", { ...astana, legalDraft: false }, "x")).not.toThrow();
   });
 
   it("privacy policy covers cookies under their own heading", () => {

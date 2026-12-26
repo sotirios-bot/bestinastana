@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: page.metaTitle, description: page.metaDescription, alternates: await pageAlternates(PATH), openGraph: { title: page.metaTitle, description: page.metaDescription } };
 }
 
-/** Getting around: quick answers first, then the metro and buses, then taxis, cable cars, the airport and trains. */
+/** Getting around: quick answers first, then the LRT and buses, then taxis, the airport and trains. */
 export default async function GettingAroundPage() {
   const [city, locale, t, href] = await Promise.all([getCity(), getLocale(), getT(), getHref()]);
   const page = guidesText(locale).gettingAround;
@@ -33,7 +33,7 @@ export default async function GettingAroundPage() {
           ...guideJsonLd(city, { path: href(PATH), title: page.title, description: page.metaDescription, language: LANGUAGE_TAG[locale], checked: GUIDES_CHECKED }),
         ]}
       />
-      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🚇" title={page.title} lead={page.lead}>
+      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🚈" title={page.title} lead={page.lead}>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {page.quick.map((q) => (
             <li key={q.q}>
@@ -49,7 +49,7 @@ export default async function GettingAroundPage() {
         </ul>
       </PageHero>
 
-      <Section id="metro" tone="coral" emoji="🚇" title={t("transit.title")} lead={t("transit.lead")}>
+      <Section id="transit" tone="coral" emoji="🚈" title={t("transit.title")} lead={t("transit.lead")}>
         <TransitGuide t={t} locale={locale} />
       </Section>
 

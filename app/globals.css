@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens (brief section 14). Contrast rules:
- *  - navy on yellow and navy on white pass WCAG AA;
- *  - never white text on yellow.
+ * Brand tokens: "Steppe sunset". Contrast rules (WCAG AA):
+ *  - dark text on orange (7.3:1) and on rose (6.5:1), white text on wine (17.1:1);
+ *  - never white text on orange or rose.
  */
 @theme {
-  /* Three brand colours: navy ink, sun yellow and a warm coral. */
-  --color-navy: #0b1f33;
-  --color-navy-700: #16314d; /* raised surfaces in dark sections */
-  --color-navy-300: #5b6b7c; /* secondary text on cream and white: 5.2:1 */
-  --color-navy-50: #eef2f6;
-  --color-yellow: #fec50c;
-  --color-yellow-600: #e0ab00; /* hover on yellow surfaces (still navy text) */
-  --color-yellow-100: #fff1bf;
-  --color-coral: #f07c5c; /* fills only, with navy text (6.2:1); never white text */
-  --color-coral-700: #b5452a; /* coral text on cream or white: 5.2:1 */
-  --color-coral-100: #ffe1d6;
-  --color-coral-50: #fff3ee;
+  /*
+   * The token names are the ones Best in Almaty uses, on purpose: every component
+   * file stays the same in both repos, so a fix can be copied across. Only the
+   * values are Astana's: "navy" is a deep wine, "yellow" is sunset orange and
+   * "coral" is rose.
+   */
+  --color-navy: #2d1320; /* deep wine: text (16.2:1 on the page), footer, dark sections */
+  --color-navy-700: #46213a; /* raised surfaces in dark sections */
+  --color-navy-300: #6f5560; /* secondary text on the page: 6.3:1 */
+  --color-navy-50: #f6eef1;
+  --color-yellow: #ff8a3d; /* sunset orange: page tops and main buttons, with dark text */
+  --color-yellow-600: #f2741f; /* hover on orange (still dark text) */
+  --color-yellow-100: #ffe3cc;
+  --color-coral: #ff6f91; /* rose: fills only, with dark text (6.5:1); never white text */
+  --color-coral-700: #b4234d; /* rose text on light backgrounds: 6.0:1 */
+  --color-coral-100: #ffdce5;
+  --color-coral-50: #fff1f4;
   /* Warm neutrals */
-  --color-cream: #fff8ef; /* page background */
-  --color-sand: #f6ecdf; /* alternate sections */
-  --color-grey: #f4efe7;
-  --color-line: #eadfce; /* hairlines */
+  --color-cream: #fff7f1; /* page background: peach cream */
+  --color-sand: #fcebe0; /* alternate sections: peach sand */
+  --color-grey: #f7eee9;
+  --color-line: #f0ddd2; /* hairlines */
   --color-white: #ffffff;
   --color-whatsapp: #25d366; /* WhatsApp's brand green, for its logo only */
 
@@ -32,9 +37,9 @@
   --radius-card: 1.5rem;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 1px 2px rgb(11 31 51 / 0.05), 0 12px 32px -16px rgb(11 31 51 / 0.25);
-  --shadow-lift: 0 2px 4px rgb(11 31 51 / 0.06), 0 20px 40px -18px rgb(11 31 51 / 0.35);
-  --shadow-pop: 0 4px 0 0 var(--color-navy); /* playful offset shadow on yellow buttons */
+  --shadow-soft: 0 1px 2px rgb(45 19 32 / 0.05), 0 12px 32px -16px rgb(45 19 32 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(45 19 32 / 0.06), 0 20px 40px -18px rgb(45 19 32 / 0.35);
+  --shadow-pop: 0 4px 0 0 var(--color-navy); /* playful offset shadow on orange buttons */
 
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -178,7 +183,7 @@
   color: var(--pin-fg);
   font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgb(11 31 51 / 0.35);
+  box-shadow: 0 2px 8px rgb(45 19 32 / 0.35);
   transition: transform 150ms ease;
 }
 .bia-pin-dot .bia-pin-n {
@@ -198,7 +203,7 @@
   color: var(--color-navy);
   font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 1px 4px rgb(11 31 51 / 0.25);
+  box-shadow: 0 1px 4px rgb(45 19 32 / 0.25);
 }
 .bia-map-labels .bia-pin:not(.bia-pin-dot) .bia-pin-label,
 .bia-map-zoomed .bia-pin-label,
@@ -211,7 +216,7 @@
   transform: scale(1.2);
 }
 .bia-pin.is-active .bia-pin-n {
-  box-shadow: 0 0 0 4px var(--color-navy), 0 4px 12px rgb(11 31 51 / 0.4);
+  box-shadow: 0 0 0 4px var(--color-navy), 0 4px 12px rgb(45 19 32 / 0.4);
 }
 .bia-popup {
   max-width: 250px;

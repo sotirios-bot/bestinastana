@@ -51,7 +51,7 @@ export default async function DayTripsPage() {
           ),
         ]}
       />
-      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🏔️" title={page.title} lead={page.lead} photo={PHOTOS.charyn} photoAlt={text.spots.charyn.name}>
+      <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🏞️" title={page.title} lead={page.lead} photo={PHOTOS.burabay} photoAlt={text.spots.burabay.name}>
         <QuickLinks label={t("guide.onThisPage")} items={trips.map((s, i) => ({ href: `#spot-${s.id}`, label: `${i + 1}. ${text.spots[s.id].short ?? text.spots[s.id].name}` }))} />
       </PageHero>
 
@@ -67,7 +67,7 @@ export default async function DayTripsPage() {
       </Section>
 
       <Section id="map" tone="sand" title={t("guide.mapTitle")} lead={t("guide.mapLeadTrips")}>
-        <GuideMap items={items} groups={[{ key: "trips", label: page.title, color: "coral" }]} title={page.title} labels={mapLabels(t)} center={{ lat: 43.5, lng: 78.0 }} zoom={8} alwaysLabels />
+        <GuideMap items={items} groups={[{ key: "trips", label: page.title, color: "coral" }]} title={page.title} labels={mapLabels(t)} center={{ lat: 51.7, lng: 70.4 }} zoom={7} alwaysLabels />
       </Section>
 
       <Section id="trips" tone="cream" emoji="🚙" title={page.title}>

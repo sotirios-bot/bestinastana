@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CITY } from "@/config/cities";
 import { cityFacts, guidesText, neighbourhoodList, OTHER_AREAS, SPOTS, STAY_AREAS } from "@/content";
-import { SECTION_EXTRAS } from "@/content/almaty/guides";
+import { SECTION_EXTRAS } from "@/content/astana/guides";
 import { cityNameFor } from "@/lib/i18n/locales";
 import { createTranslator } from "@/lib/i18n/messages";
 import en from "@/messages/en.json";
@@ -43,8 +43,8 @@ describe.each([
   });
 
   it("has every area and fact", () => {
-    const areas = neighbourhoodList("almaty", locale);
-    const english = neighbourhoodList("almaty");
+    const areas = neighbourhoodList("astana", locale);
+    const english = neighbourhoodList("astana");
     expect(areas.map((a) => a.slug)).toEqual(english.map((a) => a.slug));
     // Same coordinates and flags, translated text.
     areas.forEach((a, i) => {
@@ -86,7 +86,7 @@ describe("English guides", () => {
     const e = guidesText();
     for (const s of SPOTS) expect(e.spots[s.id], s.id).toBeTruthy();
     for (const slug of STAY_AREAS) expect(e.whereToStay.areas[slug], slug).toBeTruthy();
-    const slugs = new Set(neighbourhoodList("almaty").map((n) => n.slug));
+    const slugs = new Set(neighbourhoodList("astana").map((n) => n.slug));
     for (const slug of [...STAY_AREAS, ...OTHER_AREAS]) expect(slugs.has(slug), slug).toBe(true);
   });
 
@@ -101,7 +101,7 @@ describe("English guides", () => {
     for (const s of SPOTS) {
       expect(s.sources.length, s.id).toBeGreaterThan(0);
       expect(s.query.length).toBeGreaterThan(3);
-      if (s.lat !== undefined) expect(s.lat > 42 && s.lat < 45 && s.lng! > 76 && s.lng! < 80, s.id).toBe(true);
+      if (s.lat !== undefined) expect(s.lat > 50 && s.lat < 53.5 && s.lng! > 68.5 && s.lng! < 72, s.id).toBe(true);
     }
   });
 });

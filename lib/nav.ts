@@ -17,9 +17,9 @@ export interface GuideItem extends NavItem {
 export const GUIDES: readonly GuideItem[] = [
   { path: "/first-time", emoji: "🧭", labelKey: "nav.firstTime", subKey: "nav.firstTimeSub", live: true },
   { path: "/things-to-do", emoji: "🎡", labelKey: "nav.thingsToDo", subKey: "nav.thingsToDoSub", live: true },
-  { path: "/day-trips", emoji: "🏔️", labelKey: "nav.dayTrips", subKey: "nav.dayTripsSub", live: true },
+  { path: "/day-trips", emoji: "🏞️", labelKey: "nav.dayTrips", subKey: "nav.dayTripsSub", live: true },
   { path: "/where-to-stay", emoji: "🛏️", labelKey: "nav.whereToStay", subKey: "nav.whereToStaySub", live: true },
-  { path: "/getting-around", emoji: "🚇", labelKey: "nav.gettingAround", subKey: "nav.gettingAroundSub", live: true },
+  { path: "/getting-around", emoji: "🚈", labelKey: "nav.gettingAround", subKey: "nav.gettingAroundSub", live: true },
 ];
 
 export const GUIDE_PATHS = GUIDES.filter((g) => g.live).map((g) => g.path);

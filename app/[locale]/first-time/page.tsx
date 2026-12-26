@@ -6,17 +6,18 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { PageHero, QuickTiles } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { GUIDES_CHECKED, guidesText } from "@/content";
-import { CLIMATE } from "@/content/almaty/guides";
+import { CLIMATE } from "@/content/astana/guides";
 import { getHref } from "@/lib/city/links";
 import { getCity, getLocale, getT } from "@/lib/city/server";
 import { LANGUAGE_TAG } from "@/lib/i18n/locales";
+import { typeset } from "@/lib/i18n/typeset";
 import { pageAlternates } from "@/lib/seo/alternates";
 import { breadcrumbs, guideJsonLd } from "@/lib/seo/jsonld";
 
 const PATH = "/first-time";
 const SEASON_EMOJI: Record<string, string> = { spring: "🌸", summer: "☀️", autumn: "🍂", winter: "❄️" };
 /** The temperature scale of the climate chart, in °C. */
-const SCALE = { min: -12, max: 32 };
+const SCALE = { min: -22, max: 30 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = guidesText(await getLocale()).firstTime;
@@ -79,7 +80,7 @@ export default async function FirstTimePage() {
 
         <div className="mt-10 rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-8">
           <h3 className="text-2xl">{when.climateTitle}</h3>
-          <p className="mt-1 text-navy-300">{when.climateNote}</p>
+          <p className="mt-1 text-navy-300">{typeset(when.climateNote)}</p>
           <ol className="mt-6 grid grid-cols-12 gap-0.5 sm:gap-3" aria-hidden="true">
             {CLIMATE.high.map((h, i) => {
               const l = CLIMATE.low[i];
@@ -89,7 +90,7 @@ export default async function FirstTimePage() {
                   <span className="relative mt-1 h-36 w-full max-w-9 rounded-full bg-cream sm:h-44">
                     <span
                       className="absolute inset-x-0 rounded-full"
-                      style={{ bottom: `${pct(l)}%`, top: `${100 - pct(h)}%`, background: `linear-gradient(to top, #8fb3d9, ${h > 20 ? "#f07c5c" : h > 8 ? "#fec50c" : "#8fb3d9"})` }}
+                      style={{ bottom: `${pct(l)}%`, top: `${100 - pct(h)}%`, background: `linear-gradient(to top, #8fb3d9, ${h > 20 ? "#ff6f91" : h > 8 ? "#ff8a3d" : "#8fb3d9"})` }}
                     />
                   </span>
                   <span className="mt-1 text-[11px] text-navy-300 sm:text-sm">{deg(l)}</span>

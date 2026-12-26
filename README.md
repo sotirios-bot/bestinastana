@@ -1,14 +1,23 @@
-# Best in Almaty
+# Best in Astana
 
-A simple travel guide to Almaty from the **Best in Kazakhstan** YouTube channel. The site's job is to promote the channel: guides for visitors, the latest videos, and a page where businesses can order a video about their place.
+A simple travel guide to Astana from the **Best in Kazakhstan** YouTube channel. The site's job is to promote the channel: guides for visitors, the latest videos, and a page where businesses can order a video about their place.
 
 No database, no accounts, no sign-up.
 
+The code comes from the sister site, [Best in Almaty](https://bestinalmaty.com), with its history. A fix made on one site can usually be copied to the other.
+
 ## Preview
 
-In PowerShell, in the repo folder:
+In PowerShell. The first time only:
 
 ```powershell
+git clone https://github.com/sotirios-bot/bestinastana.git $HOME\bestinastana
+```
+
+Then each time:
+
+```powershell
+cd $HOME\bestinastana
 git pull
 pnpm install
 pnpm dev
@@ -18,11 +27,11 @@ Then open http://localhost:3000 (Russian: /ru, Chinese: /zh).
 
 ## What's on the site
 
-- **Guides:** First-time guide, Things to do, Day trips, Where to stay (with the neighbourhoods), Getting around. Only what is unique to Almaty: nothing that is the same all over Kazakhstan (visas, money, SIM cards, phrases).
+- **Guides:** First-time guide, Things to do, Day trips, Where to stay (with the neighbourhoods), Getting around. Only what is unique to Astana: nothing that is the same all over Kazakhstan (visas, money, SIM cards, phrases).
 - **Videos:** the channel's newest uploads, from YouTube's public feed (`youtubeChannelId` in the city config). They update by themselves about once an hour.
 - **Advertise with us:** two video packages (a dedicated video plus 2 Reels / Shorts, or 2 Reels / Shorts). The brief form opens WhatsApp with the brief written out. Nothing is stored on the site.
 - **Contact:** WhatsApp for briefs (`whatsapp` in the city config). The footer, the contact page and the legal pages show the company behind the site, XYZ Lab Pte. Ltd. (`legalEntity`), with a link to xyzlab.com.
-- **Languages:** English at the root, Russian at `/ru`, Simplified Chinese at `/zh`. Every UI string is in `messages/{en,ru,zh}.json`; guide text is in `content/almaty/` (English) and `content/almaty/{ru,zh}/`.
+- **Languages:** English at the root, Russian at `/ru`, Simplified Chinese at `/zh`. Every UI string is in `messages/{en,ru,zh}.json`; guide text is in `content/astana/` (English) and `content/astana/{ru,zh}/`.
 
 Open items and TBDs: [`docs/OPEN_ITEMS.md`](docs/OPEN_ITEMS.md). Analytics and consent: [`docs/ANALYTICS.md`](docs/ANALYTICS.md).
 
@@ -44,8 +53,8 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Goo
 ```
 proxy.ts                    /contact → /en/contact (internal); /ru and /zh keep their prefix
 app/[locale]/               all pages
-config/cities/almaty.ts     the site's settings: WhatsApp number, YouTube channel, map (validated with zod)
-content/almaty/             guide text and facts (sights, metro and buses, photos)
+config/cities/astana.ts     the site's settings: WhatsApp number, YouTube channel, map (validated with zod)
+content/astana/             guide text and facts (sights, LRT and buses, photos), each with its official source
 messages/                   every UI string, one file per language
 content/legal/en/           Terms and Privacy drafts (for the lawyer)
 app/robots.txt, sitemap.xml, llms.txt   discovery files

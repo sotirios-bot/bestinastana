@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BUSES, METRO } from "@/content/almaty/transit";
+import { BUSES, METRO } from "@/content/astana/transit";
 import { formatPhone, whatsappUrl } from "@/lib/whatsapp";
 
 describe("WhatsApp links", () => {
   it("opens a chat with the message filled in", () => {
-    expect(whatsappUrl("77012345678", "Hello, Kok-Tobe & co\nLine 2")).toBe("https://wa.me/77012345678?text=Hello%2C%20Kok-Tobe%20%26%20co%0ALine%202");
+    expect(whatsappUrl("77012345678", "Hello, Khan-Shatyr & co\nLine 2")).toBe("https://wa.me/77012345678?text=Hello%2C%20Khan-Shatyr%20%26%20co%0ALine%202");
     expect(whatsappUrl("77012345678")).toBe("https://wa.me/77012345678");
   });
   it("gives no link while our number is not set", () => {
@@ -16,8 +16,8 @@ describe("WhatsApp links", () => {
 });
 
 describe("transit data", () => {
-  it("lists the 12 metro stations and unique bus numbers", () => {
-    expect(METRO.stations).toHaveLength(12);
+  it("lists the 18 LRT stations and unique bus numbers", () => {
+    expect(METRO.stations).toHaveLength(18);
     expect(new Set(BUSES.map((b) => b.number)).size).toBe(BUSES.length);
   });
 });

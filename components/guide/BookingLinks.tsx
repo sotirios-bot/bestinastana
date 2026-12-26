@@ -1,9 +1,9 @@
 import { ExternalLink, Ticket } from "lucide-react";
 import type { Locale } from "@/config/cities/schema";
-import { BOOKING_PLATFORMS } from "@/content/almaty/guides";
+import { BOOKING_PLATFORMS } from "@/content/astana/guides";
 import type { Translator } from "@/lib/i18n/messages";
 
-/** "Book a tour": each platform's search for this trip, or its Almaty page. Plain links, no affiliate tracking. */
+/** "Book a tour": each platform's search for this trip, or its Astana page. Plain links, no affiliate tracking. */
 export function BookingLinks({ query, t, locale }: { query: string; t: Translator; locale: Locale }) {
   const platforms = BOOKING_PLATFORMS.filter((p) => !p.languages || p.languages.includes(locale));
   return (

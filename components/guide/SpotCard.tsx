@@ -7,7 +7,7 @@ import type { Photo as PhotoData, SpotData, SpotText } from "@/content/types";
 import type { Translator } from "@/lib/i18n/messages";
 import { distanceM, formatDistance } from "@/lib/ui/maps";
 
-const KIND_EMOJI: Record<SpotData["kind"], string> = { city: "🏙️", mountains: "🏔️", trip: "🚙" };
+const KIND_EMOJI: Record<SpotData["kind"], string> = { city: "🏙️", trip: "🚙" };
 
 /** One sight or day trip: a photo, what it is, a few facts, directions. The number matches its pin on the map. */
 export function SpotCard({ spot, text, n, color, photo, t, downtown, children }: {
@@ -24,8 +24,8 @@ export function SpotCard({ spot, text, n, color, photo, t, downtown, children }:
   children?: React.ReactNode;
 }) {
   const point = spot.lat !== undefined && spot.lng !== undefined ? { lat: spot.lat, lng: spot.lng } : null;
-  // Straight-line distance only close to town; day trips give the road distance in their facts.
-  const showDistance = point && spot.kind !== "trip";
+  // Straight-line distance only close to town; day trips give the road distance in their facts. A sight at the centre itself needs none.
+  const fromCentre = point && spot.kind !== "trip" ? distanceM(downtown, point) : 0;
   return (
     <article id={`spot-${spot.id}`} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-soft)]">
       <div className="relative">
@@ -34,10 +34,10 @@ export function SpotCard({ spot, text, n, color, photo, t, downtown, children }:
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-2xl">{text.name}</h3>
-        {showDistance && (
+        {fromCentre >= 100 && (
           <p className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-navy-300">
             <MapPin className="h-4 w-4" aria-hidden="true" />
-            {t("guide.fromCentre", { d: formatDistance(distanceM(downtown, point!), t.locale) })}
+            {t("guide.fromCentre", { d: formatDistance(fromCentre, t.locale) })}
           </p>
         )}
         <p className="mt-3 text-lg leading-relaxed">

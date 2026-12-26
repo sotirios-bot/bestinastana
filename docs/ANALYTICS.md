@@ -11,7 +11,7 @@ There is no cookie banner.
 
 The legal side of running analytics without a banner is with the lawyer (see `docs/OPEN_ITEMS.md`).
 
-The GTM container ID is `gtmId` in the city config: `GTM-5FFWMCJL`.
+The GTM container ID is `gtmId` in the city config: `GTM-M4KFVL9J`.
 
 ## In the GTM container (owner setup)
 
