@@ -6,10 +6,15 @@
  * can be copied over.
  * Station names in three languages: the LRT map on visitastana.kz/en/information/airport/.
  * Its points were used to work out the sights near each station.
- * Hours: the city transport company, quoted by the news in Dec 2026. To confirm
- * on an official page (docs/OPEN_ITEMS.md).
+ * Hours: the city transport company (CTS) in Kazinform, 14 Sep 2026
+ * (inform.kz/ru/pochemu-tarlan-astana-ne-otpravlyaetsya-s-kazhdoy-stantsii-do-2300-cts-cf8913fd):
+ * the last trains reach both ends of the line at 23:00.
  * Buses 10 and 12: visitastana.kz/en/about-city/information-for-tourists/, an
- * older page, so the site says to check them in 2GIS.
+ * older page, so the site says to check them in 2GIS. Their last stop,
+ * Astana-1, is from 2GIS.
+ * Bus 501: CTS in Kazinform, 3 Oct 2024 (inform.kz/ru/dva-novih-ekspress-marshruta-zapustyat-v-astane-8e39b0),
+ * and its Turan Avenue stops in CTS's news of 17 Jul 2026
+ * (cts.gov.kz/ru/press-center/news/izmenen-poryadok-ostanovki-obshchestvennogo-transporta-na-ostanovochnykh-punktakh-bts-the-square-i-b/).
  * No fares: they change.
  */
 
@@ -65,16 +70,22 @@ export const BUSES: BusRoute[] = [
   {
     number: "10",
     emoji: "✈️",
-    route: { en: "Airport → centre → railway stations", ru: "Аэропорт → центр → вокзалы", zh: "机场 → 市中心 → 火车站" },
+    route: { en: "Airport → centre → Astana-1 station", ru: "Аэропорт → центр → вокзал Астана-1", zh: "机场 → 市中心 → 阿斯塔纳-1 火车站" },
     note: { en: "About 40 minutes to the centre", ru: "До центра около 40 минут", zh: "到市中心约 40 分钟" },
     check: true,
   },
   {
     number: "12",
     emoji: "✈️",
-    route: { en: "Airport → centre → railway stations", ru: "Аэропорт → центр → вокзалы", zh: "机场 → 市中心 → 火车站" },
+    route: { en: "Airport → centre → Astana-1 station", ru: "Аэропорт → центр → вокзал Астана-1", zh: "机场 → 市中心 → 阿斯塔纳-1 火车站" },
     note: { en: "About 40 minutes to the centre", ru: "До центра около 40 минут", zh: "到市中心约 40 分钟" },
     check: true,
+  },
+  {
+    number: "501",
+    emoji: "✈️",
+    route: { en: "Airport → Turan Avenue, Left Bank", ru: "Аэропорт → проспект Туран, левый берег", zh: "机场 → 左岸图兰大街（Turan）" },
+    note: { en: "Express bus", ru: "Экспресс-автобус", zh: "快速公交" },
   },
 ];
 

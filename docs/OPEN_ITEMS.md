@@ -34,12 +34,11 @@ Every fact comes from an official source, noted next to it in the code. These ar
 
 | Fact | Where | What is missing |
 |---|---|---|
-| Buses 10 and 12 from the airport | `BUSES` in `content/astana/transit.ts` (`check: true`), the buses and airport sections of `guides-text.ts` | From an older page on visitastana.kz. Shown with "check the route in 2GIS" |
+| Buses 10 and 12 from the airport | `BUSES` in `content/astana/transit.ts` (`check: true`), the buses and airport sections of `guides-text.ts` | The city's tourism site names them on an older page; their last stop, Astana-1, is from 2GIS. No current official page found, so the site says to check them in 2GIS |
 | Buses between the Left Bank and the old centre, and between the two stations | `BUSES` in `content/astana/transit.ts` | No current official source found, so none is listed. The site points to 2GIS and Avtobys |
-| LRT hours, 06:00 to 23:00 | `METRO.hours` in `content/astana/transit.ts` | From a news report that quotes the city's transport company. Confirm on an official page |
 | Atameken opening times | `atameken` in `content/astana/guides.ts` | Not published. The site says to check before you go |
 | Astana-1 station on the map | `astana-1` in `content/astana/neighbourhoods.ts` | No official coordinates: the point is the station building, read from the map |
-| Average temperatures and rain | `CLIMATE` in `content/astana/guides.ts` | Worked out from Astana's daily weather records in NOAA's public archive, 1976–2005, the last years without gaps. Replace with the published 1991–2020 averages when we have them |
+| Average temperatures and rain | `CLIMATE` in `content/astana/guides.ts` | Worked out from Astana's daily weather records in NOAA's public archive, 1976–2005, the last years without gaps. They are close to the figures in the city's General Plan. The World Meteorological Organization's page only has older ones, sent in 2001. Replace with the published 1991–2020 averages when we have them |
 | Clothes for the mosques | `hazret-sultan`, `grand-mosque` in `guides-text.ts` | No official dress code found, so the site gives none |
 | visitastana.kz | most sources in `content/astana/guides.ts` | Our main source. Its pages don't name who runs it, and two of its pages (the embankment and the Atyrau Bridge) describe the city of Atyrau instead, so their text was not used. Ask the city's tourism office to confirm |
 | Guide facts (sights, day trips, transport, weather) | `content/astana/guides.ts`, `guides-text.ts` | Checked December 2026 against visitastana.kz, gov.kz, stat.gov.kz and Qazinform. Re-check once a year |

@@ -378,7 +378,7 @@ export const GUIDES_EN: GuidesText = {
         points: [
           "The popular taxi apps are **Yandex Go** and **inDrive**",
           "**Taxi Point** is the official taxi service at the airport",
-          "A ride across the centre takes about **10–15 minutes**. From the airport it is 20–30 minutes",
+          "A ride across the centre takes about **10–15 minutes**",
           "In warm months, rent an **Astana Bike** or an e-scooter for short trips. Both work through an app",
         ],
       },
@@ -390,6 +390,7 @@ export const GUIDES_EN: GuidesText = {
           "**A train every 5–10 minutes.** The whole line takes about 40 minutes",
           "**Pay** by contactless bank card or with a travel card, sold at every station",
           "**The trains have no driver** and run on a track above the streets",
+          "**Going late?** The last trains reach the end of the line at 23:00, so they leave earlier. Check the time at your station",
         ],
       },
       {
@@ -407,7 +408,7 @@ export const GUIDES_EN: GuidesText = {
         points: [
           "**A taxi takes 20–25 minutes** to the centre",
           "**The LRT** goes to the Left Bank and Nurly Zhol station with no change",
-          "**Buses 10 and 12** go to the centre and the railway stations in about 40 minutes: check them in 2GIS first",
+          "**Buses 10 and 12** go to the centre in about 40 minutes, then to Astana-1 station. **Express bus 501** goes to the Left Bank. Check the route in 2GIS first",
           "**International flights use Terminal 1.** Domestic flights use Terminal 2",
           "**In a snowstorm,** check your flight on nn-airport.kz before you leave",
         ],

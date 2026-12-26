@@ -26,6 +26,10 @@ const sight = (slug: string) => va(`en/about-city/what-to-see/${slug}/`);
 const kt = (path: string): Source => ({ label: "kazakhstan.travel", url: `https://kazakhstan.travel/${path}` });
 const qz = (path: string): Source => ({ label: "Qazinform", url: `https://qazinform.com/news/${path}` });
 const gov = (path: string): Source => ({ label: "gov.kz", url: `https://www.gov.kz/${path}` });
+/** The same state news agency's Russian site. */
+const inform = (path: string): Source => ({ label: "Kazinform", url: `https://www.inform.kz/ru/${path}` });
+/** City Transportation Systems, which runs the LRT and the city's bus network (in Russian). */
+const cts = (path: string): Source => ({ label: "cts.gov.kz", url: `https://cts.gov.kz/ru/press-center/news/${path}/` });
 
 /** Official documents used by several entries. */
 export const DOCS = {
@@ -204,10 +208,18 @@ export type SectionLink = ({ url: string } | { path: string; site?: string }) & 
 /** The LRT line (Tarlan Astana). */
 const LRT_SOURCES = [
   DOCS.transport,
+  cts("v-astane-proshel-press-tur-po-obektam-lrt"),
+  inform("perviy-lrt-astani-nachal-rabotu-chto-nuzhno-znat-passazhiram-48a8d6cf"),
+  inform("pochemu-tarlan-astana-ne-otpravlyaetsya-s-kazhdoy-stantsii-do-2300-cts-cf8913fd"),
   qz("nearly-1-mln-passengers-take-astanas-new-lrt-in-first-weeks-5f5dc4"),
   qz("tarlan-astana-records-more-than-10-million-passengers-since-launch-96f136"),
   qz("residents-flock-to-take-rides-as-lrt-services-begin-in-astana-b85ed2"),
   qz("building-kazakhstan-seven-years-of-megaprojects-reshaping-the-country-391820"),
+];
+/** Express bus 501, from the airport. */
+const BUS_501 = [
+  inform("dva-novih-ekspress-marshruta-zapustyat-v-astane-8e39b0"),
+  cts("izmenen-poryadok-ostanovki-obshchestvennogo-transporta-na-ostanovochnykh-punktakh-bts-the-square-i-b"),
 ];
 const FLIGHTS_IN_STORMS = qz("winter-weather-causes-flight-delays-at-astana-airport-543a48");
 
@@ -260,12 +272,12 @@ export const SECTION_EXTRAS: Record<string, { links?: SectionLink[]; sources?: S
   lrt: { sources: LRT_SOURCES },
   buses: {
     links: [{ name: "Avtobys", url: "https://avtobys.kz" }],
-    sources: [DOCS.transport, DOCS.airport],
+    sources: [DOCS.transport, DOCS.airport, ...BUS_501],
   },
   // Bus 10 and 12: Visit Astana's older tourist page, so the text says to check them.
   airport: {
     links: [{ name: "nn-airport.kz", url: "https://nn-airport.kz" }],
-    sources: [DOCS.airport, DOCS.tourists, ...LRT_SOURCES, FLIGHTS_IN_STORMS],
+    sources: [DOCS.airport, DOCS.tourists, ...LRT_SOURCES, ...BUS_501, FLIGHTS_IN_STORMS],
   },
   trains: {
     links: [
@@ -288,8 +300,9 @@ export const SECTION_EXTRAS: Record<string, { links?: SectionLink[]; sources?: S
  * years are 1976 to 2005, the last 30 with complete records. The city's
  * General Plan (gov.kz, Dec 2025) gives nearly the same: 26.8 °C for the
  * average July high, −18.4 °C for the coldest month's low. Shown rounded to
- * whole degrees. Replace them with the published 1991–2020 averages once
- * their page can be opened (docs/OPEN_ITEMS.md).
+ * whole degrees. The only published monthly table found, at
+ * worldweather.wmo.int (city 153), is older and colder: sent in 2001, with no
+ * years given, so it is not used (docs/OPEN_ITEMS.md).
  */
 export const CLIMATE = {
   high: [-9.8, -9.6, -3.3, 10.5, 20.2, 25.7, 26.7, 24.9, 18.8, 9.3, -1.9, -8.1],

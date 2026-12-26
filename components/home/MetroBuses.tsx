@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import type { Locale } from "@/config/cities/schema";
 import { BUSES, METRO, TRANSIT_APPS, type MetroStation } from "@/content/astana/transit";
 import type { Translator } from "@/lib/i18n/messages";
+import { typeset } from "@/lib/i18n/typeset";
 
 const tx = (t: { en: string; ru: string; zh: string }, locale: Locale) => (locale === "ru" ? t.ru : locale === "zh" ? t.zh : t.en);
 
@@ -105,7 +106,7 @@ export function TransitGuide({ t, locale }: { t: Translator; locale: Locale }) {
               <span className="min-w-0">
                 <span className="block text-lg font-extrabold leading-snug">
                   <span aria-hidden="true" className="mr-1">{b.emoji}</span>
-                  {tx(b.route, locale)}
+                  {typeset(tx(b.route, locale))}
                 </span>
                 <span className="mt-1 block text-navy-300">{tx(b.note, locale)}</span>
                 {b.check && <span className="mt-2 inline-block rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-extrabold">{t("transit.check")}</span>}
