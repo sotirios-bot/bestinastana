@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("videos.title"), description: t("videos.metaDescription"), alternates: await pageAlternates("/videos") };
 }
 
-/** The channel's latest Shorts (YouTube's public feed has the newest 15). */
+/** The channel's latest uploads (its public feed has the newest 15). */
 export default async function VideosPage() {
   const [city, locale, t, href] = await Promise.all([getCity(), getLocale(), getT(), getHref()]);
   const videos = await latestVideos(15);
@@ -36,7 +36,7 @@ export default async function VideosPage() {
         </div>
       </PageHero>
       <div className={`${container} py-14`}>
-        {videos.length ? <VideoGrid videos={videos} locale={locale} watchLabel={t("videos.watchOnYoutube")} /> : <p className="text-lg">{t("videos.empty")}</p>}
+        {videos.length ? <VideoGrid videos={videos} locale={locale} watchLabel={t("videos.watchOnYoutube")} dates={false} /> : <p className="text-lg">{t("videos.empty")}</p>}
       </div>
     </>
   );
