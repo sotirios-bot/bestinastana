@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import type { VideoCard } from "@/lib/data/videos";
 
-export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const watchUrl = (id: string) => `https://www.youtube.com/shorts/${id}`;
 
 /** Video thumbnails that open on YouTube, where a view or a subscribe helps the channel most. */
 export function VideoGrid({ videos, locale, watchLabel }: { videos: VideoCard[]; locale: string; watchLabel: string }) {
