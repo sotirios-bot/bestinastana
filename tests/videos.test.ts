@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { latestVideos, parseChannelFeed } from "@/lib/data/videos";
+import { latestVideos, parseChannelFeed, videoList } from "@/lib/data/videos";
 
 const publishedAt = "2026-12-26T13:00:28+00:00";
 const entry = (id: string, path: string, title: string) =>
@@ -58,6 +58,14 @@ describe("videos: from the YouTube API", () => {
       ["Upright, one hour", "https://www.youtube.com/watch?v=upright_1hr"],
     ]);
     expect((await latestVideos(2)).map((v) => v.publishedAt)).toEqual(["2026-12-29T04:06:59Z", "2026-12-24T09:57:00Z"]);
+  });
+
+  it("says when the list was read", async () => {
+    youtube();
+    const before = new Date().toISOString();
+    const { videos, readAt } = await videoList();
+    expect(videos).toHaveLength(7);
+    expect(readAt! >= before && readAt! <= new Date().toISOString()).toBe(true);
   });
 
   it("sends the key in a header, never in the address", async () => {

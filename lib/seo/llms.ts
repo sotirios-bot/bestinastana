@@ -3,7 +3,7 @@ import type { CityConfig } from "@/config/cities";
 import { guidesText, SPOTS } from "@/content";
 import { stripEmphasis } from "@/components/ui/Emphasis";
 import { publicPath } from "@/lib/city/routing";
-import { latestVideos } from "@/lib/data/videos";
+import { videoList } from "@/lib/data/videos";
 import { createTranslator } from "@/lib/i18n/messages";
 import { GUIDES } from "@/lib/nav";
 
@@ -14,7 +14,7 @@ import { GUIDES } from "@/lib/nav";
 export async function llmsTxt(city: CityConfig, origin: string): Promise<string> {
   const t = createTranslator(city.defaultLocale, { city: city.name, brandName: city.brandName });
   const g = guidesText(city.defaultLocale);
-  const videos = await latestVideos(15);
+  const { videos, readAt } = await videoList();
   const out: string[] = [
     `# ${city.brandName}`,
     "",
@@ -33,7 +33,8 @@ export async function llmsTxt(city: CityConfig, origin: string): Promise<string>
   ];
   const other = city.locales.filter((l) => l !== city.defaultLocale);
   if (other.length) out.push("## Languages", `Every page is also in ${other.map((l) => `${l} (${origin}${publicPath(city, l, "/")})`).join(", ")}, at the same paths.`, "");
-  if (videos.length) out.push("## Latest videos", ...videos.map((v) => `- [${v.title}](${v.url})`), "");
+  // The time shows how fresh the list is, also to us: the site keeps the last one while YouTube fails.
+  if (videos.length) out.push(`## Latest videos (as of ${readAt?.slice(0, 16).replace("T", " ")} UTC)`, ...videos.map((v) => `- [${v.title}](${v.url})`), "");
   out.push("## Publisher", `${city.legalEntity.name} (${city.legalEntity.url}), ${city.legalEntity.address}.`, "");
   return out.join("\n");
 }

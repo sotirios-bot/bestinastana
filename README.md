@@ -28,7 +28,7 @@ Then open http://localhost:3000 (Russian: /ru, Chinese: /zh).
 ## What's on the site
 
 - **Guides:** First-time guide, Things to do, Day trips, Where to stay (with the neighbourhoods), Getting around. Only what is unique to Astana: nothing that is the same all over Kazakhstan (visas, money, SIM cards, phrases).
-- **Videos:** the channel's newest uploads, Shorts and normal videos, from the YouTube Data API (`YOUTUBE_API_KEY`; `youtubeChannelId` in the city config): 6 on the homepage, 15 on the Videos page. A new video shows up by itself within about half an hour. Without the key, or when the API fails, the site reads YouTube's public feed. When both fail, it keeps the last list it had.
+- **Videos:** the channel's newest uploads, Shorts and normal videos, from the YouTube Data API (`YOUTUBE_API_KEY`; `youtubeChannelId` in the city config): 6 on the homepage, 15 on the Videos page. A new video shows up by itself within about half an hour. Without the key, or when the API fails, the site reads YouTube's public feed. When both fail, it keeps the last list it had. `/llms.txt` says when the list was last read.
 - **Advertise with us:** two video packages (a dedicated video plus 2 Reels / Shorts, or 2 Reels / Shorts). The brief form opens WhatsApp with the brief written out. Nothing is stored on the site.
 - **Contact:** WhatsApp for briefs (`whatsapp` in the city config). The footer, the contact page and the legal pages show the company behind the site, XYZ Lab Pte. Ltd. (`legalEntity`), with a link to xyzlab.com.
 - **Languages:** English at the root, Russian at `/ru`, Simplified Chinese at `/zh`. Every UI string is in `messages/{en,ru,zh}.json`; guide text is in `content/astana/` (English) and `content/astana/{ru,zh}/`.

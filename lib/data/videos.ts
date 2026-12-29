@@ -121,27 +121,36 @@ async function readYouTube(channelId: string): Promise<VideoCard[]> {
   return fetchFeed(channelId);
 }
 
+interface VideoList {
+  /** Newest first. */
+  videos: VideoCard[];
+  /** When YouTube gave us this list (ISO). null: not yet. */
+  readAt: string | null;
+}
+
 /**
  * One list for every page and language, read again after 10 minutes.
  * unstable_cache on purpose: when a refresh fails, it goes on with the list it
  * has. "use cache" alone can't do that, so an error emptied the pages.
+ * The list outlives a deployment: rename "youtube-videos" if its shape changes.
  */
-const keptVideos = unstable_cache(readYouTube, ["youtube-videos"], { revalidate: 600 });
+const keptList = unstable_cache(async (channelId: string): Promise<VideoList> => ({ videos: await readYouTube(channelId), readAt: new Date().toISOString() }), ["youtube-videos"], { revalidate: 600 });
 
-async function allVideos(): Promise<VideoCard[]> {
+/** Without videos when the channel ID isn't set or YouTube has never answered yet. */
+export async function videoList(): Promise<VideoList> {
   "use cache";
+  const none: VideoList = { videos: [], readAt: null };
   const id = CITY.youtubeChannelId;
   if (!id?.startsWith("UC")) {
     cacheLife("days");
-    return [];
+    return none;
   }
-  const videos = await keptVideos(id).catch(() => []);
+  const list = await keptList(id).catch(() => none);
   // How often the pages with videos are made again. No list at all is tried again sooner.
-  cacheLife(videos.length ? { stale: 300, revalidate: 900, expire: 7200 } : { stale: 60, revalidate: 300, expire: 600 });
-  return videos;
+  cacheLife(list.videos.length ? { stale: 300, revalidate: 900, expire: 7200 } : { stale: 60, revalidate: 300, expire: 600 });
+  return list;
 }
 
-/** Newest first. Empty when the channel ID isn't set or YouTube has never answered yet. */
 export async function latestVideos(limit = 6): Promise<VideoCard[]> {
-  return (await allVideos()).slice(0, limit);
+  return (await videoList()).videos.slice(0, limit);
 }
