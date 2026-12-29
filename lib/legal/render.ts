@@ -10,7 +10,7 @@ export const LEGAL_DOCS = ["terms", "privacy"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
 
 /** Date the drafts were last edited; bump when the text changes. */
-export const LEGAL_LAST_UPDATED = "2026-12-26";
+export const LEGAL_LAST_UPDATED = "2026-12-29";
 
 /** Legal document as HTML. The H1 is returned separately (pages render their own title). */
 export async function renderLegal(doc: LegalDoc, citySlug: string, locale: Locale) {

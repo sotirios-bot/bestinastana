@@ -30,7 +30,7 @@ We do not make or show:
 
 ## 4. Videos, maps and other sites
 
-Videos are embedded from YouTube and are subject to YouTube's terms. Maps are provided by Google Maps. Links to other sites, such as booking and tour sites, are there for convenience. We are not responsible for their content, products or services.
+The videos and the lists of videos come from YouTube through YouTube API Services. By using the Site, you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). Maps are provided by Google Maps. Links to other sites, such as booking and tour sites, are there for convenience. We are not responsible for their content, products or services.
 
 ## 5. Intellectual property
 

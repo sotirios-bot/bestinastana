@@ -46,8 +46,8 @@ export const cityConfigSchema = z
     /** The channel's YouTube handle, as shown on the site. */
     channelHandle: z.string().regex(/^@[\w.-]+$/),
     /**
-     * The channel ID (UC…) for the channel's public video feed: new uploads show
-     * on the site by themselves. An @handle is not enough for the feed.
+     * The channel ID (UC…): the channel's new uploads show on the site by
+     * themselves (lib/data/videos.ts). An @handle is not enough.
      */
     youtubeChannelId: tbd(z.string()),
     social: z.object({

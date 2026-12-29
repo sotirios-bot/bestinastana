@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("videos.title"), description: t("videos.metaDescription"), alternates: await pageAlternates("/videos") };
 }
 
-/** The channel's latest uploads (its public feed has the newest 15). */
+/** The channel's 15 latest uploads. */
 export default async function VideosPage() {
   const [city, locale, t, href] = await Promise.all([getCity(), getLocale(), getT(), getHref()]);
   const videos = await latestVideos(15);

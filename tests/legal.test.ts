@@ -25,6 +25,12 @@ describe("legal drafts", () => {
     }
   });
 
+  it("say what YouTube asks of every site that uses its API", () => {
+    expect(read("terms")).toContain("agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms)");
+    expect(read("privacy")).toContain("uses YouTube API Services");
+    expect(read("privacy")).toContain("[Google Privacy Policy](https://www.google.com/policies/privacy)");
+  });
+
   it("fail loudly on unknown placeholders", () => {
     expect(() => fillTemplate("{{nope}}", {})).toThrow(/Unknown legal placeholder/);
   });

@@ -17,7 +17,7 @@ export function VideoGrid({ videos, locale, watchLabel, dates = true }: { videos
               </span>
             </div>
             <h3 className="mt-3 line-clamp-2 text-lg leading-snug group-hover:underline">{v.title}</h3>
-            {dates && v.publishedAt && <p className="mt-1 text-sm text-navy-300">{fmt.format(new Date(v.publishedAt))}</p>}
+            {dates && v.publishedAt && <time dateTime={v.publishedAt} className="mt-1 block text-sm text-navy-300">{fmt.format(new Date(v.publishedAt))}</time>}
           </a>
         </li>
       ))}

@@ -7,13 +7,14 @@ import { track } from "@/lib/analytics/events";
 
 /**
  * Click-to-play YouTube facade: nothing from YouTube loads until the visitor
- * presses play, and then only from youtube-nocookie.com.
+ * presses play, and then only from youtube-nocookie.com. On the smallest phones
+ * it is 200px high, YouTube's minimum for a player, not the 162 to 199px of 16:9.
  */
 export function VideoEmbed({ youtubeId, title, startS, playLabel }: { youtubeId: string; title: string; startS?: number | null; playLabel: string }) {
   const [playing, setPlaying] = useState(false);
   const start = startS ? `&start=${startS}` : "";
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[2rem] bg-navy shadow-[var(--shadow-lift)] ring-4 ring-white">
+    <div className="relative aspect-video overflow-hidden max-[388px]:aspect-auto max-[388px]:h-[200px] rounded-[2rem] bg-navy shadow-[var(--shadow-lift)] ring-4 ring-white">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0${start}`}
@@ -32,7 +33,10 @@ export function VideoEmbed({ youtubeId, title, startS, playLabel }: { youtubeId:
           className="group absolute inset-0 h-full w-full"
           aria-label={`${playLabel}: ${title}`}
         >
-          <Image src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover opacity-90 transition group-hover:opacity-100" />
+          {/* YouTube's picture is 4:3, with black bars above and below a wide video: they stay outside the box. */}
+          <span className="absolute inset-x-0 -inset-y-[16.67%]">
+            <Image src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover opacity-90 transition group-hover:opacity-100" />
+          </span>
           <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-coral shadow-[var(--shadow-lift)] transition group-hover:scale-110">
             <Play className="h-9 w-9 translate-x-0.5 fill-navy" aria-hidden="true" />
           </span>

@@ -76,7 +76,9 @@ We use Google Consent Mode v2. We never enable advertising or personalisation si
 
 ### Embedded content
 
-Videos are embedded from YouTube in privacy-enhanced mode (youtube-nocookie.com). They load only when you press play; YouTube may then set its own cookies. Maps are shown with Google Maps, which receives your IP address to load the map.
+Videos are embedded from YouTube in privacy-enhanced mode (youtube-nocookie.com). They load only when you press play; YouTube may then set its own cookies and show ads. Maps are shown with Google Maps, which receives your IP address to load the map.
+
+The Site uses YouTube API Services to list our newest videos. Our server asks YouTube for public details of the videos, such as titles and dates. This does not involve any data about you. The [Google Privacy Policy](https://www.google.com/policies/privacy) explains how Google handles data.
 
 *Lawyer: please confirm whether YouTube playback cookies or Google Maps need prior consent under Singapore or Kazakh law.*
 
