@@ -6,7 +6,7 @@ Each item names the env var or config value that holds its placeholder.
 
 | Item | Placeholder | Status |
 |---|---|---|
-| Domain bestinastana.com | `domain` in `config/cities/astana.ts` | Connected. Vercel sends visitors from bestinastana.com to www.bestinastana.com, but the site's own links and the sitemap say bestinastana.com. Owner to pick one |
+| Domain bestinastana.com | `domain` in `config/cities/astana.ts` | Connected. www.bestinastana.com and bestinastana.vercel.app lead to it |
 | Our WhatsApp number (Contact, Advertise and the brief form) | `whatsapp` in `config/cities/astana.ts` | Set: +7 775 422 76 19, the same number as on Best in Almaty |
 | YouTube channel for the latest videos | `youtubeChannelId` in `config/cities/astana.ts` | Set: `UCK4EnudP5S-q_ckj2OJONHQ` (@bestinkz). New uploads show on the site within about half an hour |
 | YouTube Data API key (the lists of videos) | `YOUTUBE_API_KEY` | Set in Vercel by the owner. YouTube's rules for sites with a key are the reason for the YouTube lines in the Terms and Privacy pages: keep them |
