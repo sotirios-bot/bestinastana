@@ -80,7 +80,10 @@
     "weather": "Weather now",
     "unavailable": "Not available right now",
     "forecast": "Next 3 days",
-    "weatherCredit": "Weather: MET Norway",
+    "weatherCredit": "Weather, sunrise and sunset: MET Norway",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "outOfTown": "Out of town: {place}",
     "sky": {
       "thunder": "Thunderstorms",
       "sleet": "Sleet",
@@ -132,7 +135,14 @@
     "more": "Watch more on our\nYouTube channel",
     "playConsent": "Play the video",
     "subscribe": "Subscribe on YouTube",
-    "tiktok": "Follow on TikTok"
+    "tiktok": "Follow on TikTok",
+    "joinSubscribers": "Join {n} subscribers",
+    "viewsOnYoutube": "{n} views on YouTube",
+    "statSubscribers": "Subscribers",
+    "statViews": "Views",
+    "statVideos": "Videos",
+    "topicsTitle": "Shorts by topic",
+    "playlistLink": "Watch the playlist on YouTube"
   },
   "business": {
     "title": "Advertise with us",
@@ -234,7 +244,13 @@
     "bestFor": "Best for",
     "hotelsHere": "Hotels here",
     "moreAreas": "Other neighbourhoods",
-    "moreAreasLead": "Quieter areas, good for a longer stay or a local feel."
+    "moreAreasLead": "Quieter areas, good for a longer stay or a local feel.",
+    "weatherHere": "Weather here",
+    "weatherNow": "Now",
+    "weatherTomorrow": "Tomorrow",
+    "weatherCredit": "Weather: MET Norway",
+    "daylight": "Daylight in {city} today: {from} to {to}",
+    "daylightCredit": "Sunrise and sunset: MET Norway"
   },
   "directions": {
     "label": "Directions",

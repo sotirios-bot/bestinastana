@@ -6,7 +6,7 @@ import { cacheLife } from "next/cache";
  * under CC BY 4.0, credited on the card). Their terms ask for an identifying
  * User-Agent and for responses to be cached, hence the 30-minute cache.
  */
-const UA = "bestinastana.com https://bestinastana.com";
+export const MET_USER_AGENT = "bestinastana.com https://bestinastana.com";
 
 export interface WeatherNow {
   tempC: number;
@@ -37,11 +37,18 @@ interface Step {
   };
 }
 
+/**
+ * MET asks for the ground height in whole metres where we know it. Without it they
+ * use their own terrain model.
+ */
+export const forecastUrl = (lat: number, lng: number, altitude?: number) =>
+  `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lng.toFixed(3)}${altitude === undefined ? "" : `&altitude=${Math.round(altitude)}`}`;
+
 const clean = (s?: string) => (s ?? "").replace(/_(day|night|polartwilight)$/, "");
 
-async function fetchWeather(lat: number, lng: number, timeZone: string): Promise<Weather> {
-  const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lng.toFixed(3)}`;
-  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(4000) });
+async function fetchWeather(lat: number, lng: number, timeZone: string, altitude?: number): Promise<Weather> {
+  const url = forecastUrl(lat, lng, altitude);
+  const res = await fetch(url, { headers: { "User-Agent": MET_USER_AGENT }, signal: AbortSignal.timeout(4000) });
   if (!res.ok) throw new Error(`MET ${res.status}`);
   const steps = ((await res.json()) as { properties: { timeseries: Step[] } }).properties.timeseries;
   const first = steps[0]?.data;
@@ -75,11 +82,12 @@ async function fetchWeather(lat: number, lng: number, timeZone: string): Promise
 /**
  * Cached for 30 minutes. null when the weather service can't be reached; that
  * answer is kept only a minute, so the page doesn't keep a gap for long.
+ * `altitude`: the place's height in metres, when its facts give one.
  */
-export async function weather(lat: number, lng: number, timeZone: string): Promise<Weather | null> {
+export async function weather(lat: number, lng: number, timeZone: string, altitude?: number): Promise<Weather | null> {
   "use cache";
   try {
-    const w = await fetchWeather(lat, lng, timeZone);
+    const w = await fetchWeather(lat, lng, timeZone, altitude);
     cacheLife({ stale: 300, revalidate: 1800, expire: 7200 });
     return w;
   } catch {

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { BookingLinks } from "@/components/guide/BookingLinks";
+import { Daylight } from "@/components/guide/Daylight";
 import { RelatedGuides } from "@/components/guide/RelatedGuides";
 import { SpotCard } from "@/components/guide/SpotCard";
+import { SpotWeather } from "@/components/guide/SpotWeather";
 import { GuideMap, type MapItem } from "@/components/map/GuideMap";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Emphasis, stripEmphasis } from "@/components/ui/Emphasis";
@@ -52,6 +55,10 @@ export default async function DayTripsPage() {
         ]}
       />
       <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🏞️" title={page.title} lead={page.lead} photo={PHOTOS.burabay} photoAlt={text.spots.burabay.name}>
+        {/* Live parts sit in Suspense: when a live service fails, its short-lived answer is filled in at request time. */}
+        <Suspense fallback={null}>
+          <Daylight lat={downtown.lat} lng={downtown.lng} timeZone={city.timezone} cityName={cityName} t={t} />
+        </Suspense>
         <QuickLinks label={t("guide.onThisPage")} items={trips.map((s, i) => ({ href: `#spot-${s.id}`, label: `${i + 1}. ${text.spots[s.id].short ?? text.spots[s.id].name}` }))} />
       </PageHero>
 
@@ -73,7 +80,17 @@ export default async function DayTripsPage() {
       <Section id="trips" tone="cream" emoji="🚙" title={page.title}>
         <div className="grid gap-6 lg:grid-cols-2">
           {trips.map((s, i) => (
-            <SpotCard key={s.id} spot={s} text={text.spots[s.id]} n={i + 1} color="coral" photo={PHOTOS[s.id]} t={t} downtown={downtown}>
+            <SpotCard
+              key={s.id}
+              spot={s}
+              text={text.spots[s.id]}
+              n={i + 1}
+              color="coral"
+              photo={PHOTOS[s.id]}
+              t={t}
+              downtown={downtown}
+              weather={<Suspense fallback={null}><SpotWeather spot={s} t={t} timeZone={city.timezone} /></Suspense>}
+            >
               <BookingLinks query={s.query} t={t} locale={locale} />
             </SpotCard>
           ))}

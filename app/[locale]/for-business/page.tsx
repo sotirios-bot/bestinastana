@@ -6,8 +6,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { EmojiBubble, Section } from "@/components/ui/Section";
 import { btn } from "@/components/ui/styles";
+import { ChannelNumbers } from "@/components/video/ChannelNumbers";
 import { getHref } from "@/lib/city/links";
 import { getCity, getT } from "@/lib/city/server";
+import { channelStats } from "@/lib/data/videos";
 import { withColon } from "@/lib/i18n/locales";
 import type { MessageKey, Translator } from "@/lib/i18n/messages";
 import { pageAlternates } from "@/lib/seo/alternates";
@@ -65,7 +67,7 @@ function briefLabels(t: Translator): BriefLabels {
 }
 
 export default async function ForBusinessPage() {
-  const [city, t, href] = await Promise.all([getCity(), getT(), getHref()]);
+  const [city, t, href, stats] = await Promise.all([getCity(), getT(), getHref(), channelStats()]);
   const steps = briefSteps(t);
   const chat = whatsappUrl(city.whatsapp);
 
@@ -73,6 +75,15 @@ export default async function ForBusinessPage() {
     <>
       <JsonLd data={breadcrumbs(city, [{ name: t("nav.home"), path: href("/") }, { name: t("business.title"), path: href(PATH) }])} />
       <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: t("business.title") }]} emoji="🎬" title={t("business.title")} lead={t("business.lead")}>
+        {/* The channel's real reach, read from YouTube. */}
+        {stats && (
+          <div className="mb-7">
+            <p className="text-sm font-extrabold uppercase tracking-widest">{t("home.channelEyebrow")}</p>
+            <div className="mt-2">
+              <ChannelNumbers stats={stats} t={t} videos={false} />
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap gap-3">
           <a href="#brief" className={`${btn.primary} px-6 py-3 text-lg`}>{t("business.ctaBrief")}</a>
           <a href="#packages" className={`${btn.ghost} px-6 py-3 text-lg`}>{t("business.ctaPackages")}</a>

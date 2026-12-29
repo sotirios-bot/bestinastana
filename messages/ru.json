@@ -80,7 +80,10 @@
     "weather": "Погода сейчас",
     "unavailable": "Сейчас недоступно",
     "forecast": "Ближайшие 3 дня",
-    "weatherCredit": "Данные о погоде: MET Norway",
+    "weatherCredit": "Погода, восход и закат: MET Norway",
+    "sunrise": "Восход",
+    "sunset": "Закат",
+    "outOfTown": "За городом: {place}",
     "sky": {
       "thunder": "Гроза",
       "sleet": "Мокрый снег",
@@ -132,7 +135,14 @@
     "more": "Ещё видео на нашем\nYouTube-канале",
     "playConsent": "Смотреть видео",
     "subscribe": "Подписаться на YouTube",
-    "tiktok": "Подписаться в TikTok"
+    "tiktok": "Подписаться в TikTok",
+    "joinSubscribers": "Подписчиков на канале: {n}. Присоединяйтесь!",
+    "viewsOnYoutube": "Просмотров на YouTube: {n}",
+    "statSubscribers": "Подписчики",
+    "statViews": "Просмотры",
+    "statVideos": "Видео",
+    "topicsTitle": "Shorts по темам",
+    "playlistLink": "Смотреть плейлист на YouTube"
   },
   "business": {
     "title": "Реклама у нас",
@@ -234,7 +244,13 @@
     "bestFor": "Подойдёт для",
     "hotelsHere": "Отели в этом районе",
     "moreAreas": "Другие районы",
-    "moreAreasLead": "Районы потише: для долгой поездки или чтобы пожить как местные."
+    "moreAreasLead": "Районы потише: для долгой поездки или чтобы пожить как местные.",
+    "weatherHere": "Погода здесь",
+    "weatherNow": "Сейчас",
+    "weatherTomorrow": "Завтра",
+    "weatherCredit": "Данные о погоде: MET Norway",
+    "daylight": "{city}: световой день сегодня с {from} до {to}",
+    "daylightCredit": "Восход и закат: MET Norway"
   },
   "directions": {
     "label": "Маршрут",

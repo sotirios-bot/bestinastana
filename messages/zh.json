@@ -80,7 +80,10 @@
     "weather": "实时天气",
     "unavailable": "暂时无法获取",
     "forecast": "未来 3 天",
-    "weatherCredit": "天气数据：MET Norway",
+    "weatherCredit": "天气、日出和日落：MET Norway",
+    "sunrise": "日出",
+    "sunset": "日落",
+    "outOfTown": "城外：{place}",
     "sky": {
       "thunder": "雷雨",
       "sleet": "雨夹雪",
@@ -132,7 +135,14 @@
     "more": "在我们的\nYouTube 频道看更多",
     "playConsent": "播放视频",
     "subscribe": "在 YouTube 上订阅",
-    "tiktok": "在 TikTok 上关注"
+    "tiktok": "在 TikTok 上关注",
+    "joinSubscribers": "已有 {n} 位订阅者，欢迎加入！",
+    "viewsOnYoutube": "YouTube 观看次数：{n}",
+    "statSubscribers": "订阅者",
+    "statViews": "观看次数",
+    "statVideos": "视频",
+    "topicsTitle": "按主题浏览 Shorts",
+    "playlistLink": "在 YouTube 上观看播放列表"
   },
   "business": {
     "title": "广告合作",
@@ -234,7 +244,13 @@
     "bestFor": "最适合",
     "hotelsHere": "附近酒店",
     "moreAreas": "其他街区",
-    "moreAreasLead": "更安静的区域，适合长住或感受本地生活。"
+    "moreAreasLead": "更安静的区域，适合长住或感受本地生活。",
+    "weatherHere": "当地天气",
+    "weatherNow": "现在",
+    "weatherTomorrow": "明天",
+    "weatherCredit": "天气数据：MET Norway",
+    "daylight": "{city}今天的日照时间：{from} 至 {to}",
+    "daylightCredit": "日出日落数据：MET Norway"
   },
   "directions": {
     "label": "路线",

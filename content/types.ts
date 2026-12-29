@@ -57,6 +57,8 @@ export interface SpotData {
   kind: "city" | "trip";
   lat?: number;
   lng?: number;
+  /** Height above sea level in metres, from its facts, so the weather is for that height. */
+  altitude?: number;
   /** English search text for maps and tour sites, e.g. "Lake Burabay". */
   query: string;
   /** Our neighbourhood page for the area around it. */

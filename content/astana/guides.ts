@@ -117,6 +117,7 @@ export const SPOTS: SpotData[] = [
   { id: "botanical-garden", kind: "city", lat: 51.106277, lng: 71.414601, query: "Botanical Garden, Astana", area: "botanical-garden", sources: [sight("botanicheskiy-sad")] },
 
   // ── Day trips ──
+  // `altitude` (whole metres, for the weather) goes in once a spot's official facts give its height above sea level. None do yet.
   // The pin is Zhumbaktas Rock on Lake Burabay, from kazakhstan.travel.
   {
     id: "burabay",
@@ -166,6 +167,9 @@ export const SPOTS: SpotData[] = [
 ];
 
 export const spotById = (id: string) => SPOTS.find((s) => s.id === id);
+
+/** The day trip whose weather the homepage's "About Astana" card shows. */
+export const HOME_DAY_TRIP = "burabay";
 
 /** The areas on the Where to stay page, in order (slugs from neighbourhoods.ts). */
 export const STAY_AREAS = ["left-bank", "old-centre", "expo", "nurly-zhol", "astana-1", "airport"];

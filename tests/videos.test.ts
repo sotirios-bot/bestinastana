@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { latestVideos, parseChannelFeed, videoList } from "@/lib/data/videos";
+import { CITY } from "@/config/cities";
+import { channelPlaylists, channelStats, latestVideos, parseChannelFeed, parseChannelStats, playlistTitle, playlistUrl, videoList } from "@/lib/data/videos";
 
 const publishedAt = "2026-12-26T13:00:28+00:00";
 const entry = (id: string, path: string, title: string) =>
@@ -20,15 +21,41 @@ const uploads = [
   { id: "upright_1hr", at: "2026-12-16T09:00:00Z", title: "Upright, one hour", time: "PT1H", size: ["405", "720"] },
 ];
 
-/** Stands in for YouTube. Keeps every request, so the tests can look at them. */
-function youtube({ api = 200, feedStatus = 200 } = {}) {
+/** The channel's Shorts list, over two answers. */
+const shortsId = `UUSH${CITY.youtubeChannelId!.slice(2)}`;
+const shorts = [["short_older"], ["short_3mins", "short_other"]];
+const inList = (id: string, title: string, at?: string) => ({ snippet: { title }, contentDetails: { videoId: id, videoPublishedAt: at } });
+/** The channel's playlists as the API sends them. */
+const playlists = [
+  {
+    id: "PL_city_life",
+    title: "City Life | Shorts ✨",
+    items: [
+      [inList("short_3mins", "Exactly 3 minutes", "2026-12-19T09:00:00Z"), inList("long_newest", "A long interview", "2026-12-29T04:06:59Z"), inList("private_001", "Private video")],
+      [inList("short_older", "Snow & lights", "2026-12-24T09:57:00Z")],
+    ],
+  },
+  { id: "PL_interviews", title: "Street Interviews! | Full Video ✨", items: [[inList("long_newest", "A long interview", "2026-12-29T04:06:59Z")]] },
+  { id: "PL_empty", title: "Nothing yet", items: [] },
+];
+
+/** Stands in for YouTube. Keeps every request, so the tests can look at them. `broken`: a playlist that fails. */
+function youtube({ api = 200, feedStatus = 200, statistics = { viewCount: "51499", subscriberCount: "212", hiddenSubscriberCount: false, videoCount: "53" } as object, broken = "" } = {}) {
   const requests: { url: URL; key: string | null }[] = [];
   vi.stubGlobal("fetch", async (address: string, init?: RequestInit) => {
     const url = new URL(address);
     requests.push({ url, key: new Headers(init?.headers).get("X-Goog-Api-Key") });
     if (url.hostname === "www.youtube.com") return new Response(feedStatus === 200 ? feed : "busy", { status: feedStatus });
     if (api !== 200) return Response.json({ error: { code: api, details: [{ "@type": "ErrorInfo", reason: "SERVICE_DISABLED" }] } }, { status: api });
-    if (url.pathname.endsWith("/channels")) return Response.json({ items: [{ contentDetails: { relatedPlaylists: { uploads: "UU_uploads" } } }] });
+    if (url.pathname.endsWith("/channels")) return Response.json({ items: [url.searchParams.get("part") === "statistics" ? { statistics } : { contentDetails: { relatedPlaylists: { uploads: "UU_uploads" } } }] });
+    if (url.pathname.endsWith("/playlists")) return Response.json({ items: playlists.map((p) => ({ id: p.id, snippet: { title: p.title }, contentDetails: { itemCount: p.items.flat().length } })) });
+    const list = url.searchParams.get("playlistId");
+    if (list && list === broken) return Response.json({ error: { code: 404, errors: [{ reason: "playlistNotFound" }] } }, { status: 404 });
+    const pages = list === shortsId ? shorts.map((ids) => ids.map((id) => ({ contentDetails: { videoId: id } }))) : playlists.find((p) => p.id === list)?.items;
+    if (pages) {
+      const page = Number(url.searchParams.get("pageToken") ?? 0);
+      return Response.json({ items: pages[page], nextPageToken: pages[page + 1] ? String(page + 1) : undefined });
+    }
     if (url.pathname.endsWith("/playlistItems")) return Response.json({ items: uploads.map((u) => ({ contentDetails: { videoId: u.id, videoPublishedAt: u.at }, status: { privacyStatus: u.privacy ?? "public" } })) });
     const asked = url.searchParams.get("id")!.split(",");
     // The API may send the videos in any order.
@@ -96,6 +123,92 @@ describe("videos: from the YouTube API", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     youtube({ api: 500, feedStatus: 503 });
     expect(await latestVideos(6)).toEqual([]);
+  });
+});
+
+describe("the channel's numbers", () => {
+  it("reads subscribers, views and videos as numbers", () => {
+    expect(parseChannelStats({ items: [{ statistics: { viewCount: "48210", subscriberCount: "212", hiddenSubscriberCount: false, videoCount: "53" } }] })).toEqual({ subscribers: 212, views: 48210, videos: 53 });
+  });
+
+  it("leaves subscribers out when the channel hides them", () => {
+    expect(parseChannelStats({ items: [{ statistics: { viewCount: "100", subscriberCount: "0", hiddenSubscriberCount: true, videoCount: "3" } }] })).toEqual({ subscribers: null, views: 100, videos: 3 });
+  });
+
+  it("gives nothing rather than a guess when a number is missing", () => {
+    expect(parseChannelStats({})).toBeNull();
+    expect(parseChannelStats({ items: [{}] })).toBeNull();
+    expect(parseChannelStats({ items: [{ statistics: { subscriberCount: "212", videoCount: "53" } }] })).toBeNull();
+    expect(parseChannelStats({ items: [{ statistics: { viewCount: "lots", videoCount: "53" } }] })).toBeNull();
+  });
+
+  it("asks once, with the key in a header", async () => {
+    vi.stubEnv("YOUTUBE_API_KEY", " test-key ");
+    const requests = youtube();
+    expect(await channelStats()).toEqual({ subscribers: 212, views: 51499, videos: 53 });
+    expect(requests).toHaveLength(1);
+    expect(requests[0].key).toBe("test-key");
+    expect(requests[0].url.href).not.toContain("test-key");
+  });
+
+  it("is left out without a key, or when YouTube fails", async () => {
+    vi.stubEnv("YOUTUBE_API_KEY", "");
+    const requests = youtube();
+    expect(await channelStats()).toBeNull();
+    expect(requests).toEqual([]);
+    vi.stubEnv("YOUTUBE_API_KEY", "test-key");
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    youtube({ api: 403 });
+    expect(await channelStats()).toBeNull();
+    youtube({ statistics: {} });
+    expect(await channelStats()).toBeNull();
+    expect(log.mock.calls).toEqual([["Error: YouTube API channels 403 SERVICE_DISABLED. Leaving out the channel's numbers."], ["Error: YouTube API: no statistics. Leaving out the channel's numbers."]]);
+  });
+});
+
+describe("playlists as rows of Shorts", () => {
+  it("drops the \"| Shorts\" ending from a playlist's name", () => {
+    expect(playlistTitle("City Life | Shorts ✨")).toBe("City Life");
+    expect(playlistTitle("Street Interviews! | Shorts ✨")).toBe("Street Interviews!");
+    expect(playlistTitle("Food in Astana")).toBe("Food in Astana");
+    expect(playlistTitle("Shorts")).toBe("Shorts");
+  });
+
+  it("links to the playlist on YouTube", () => {
+    expect(playlistUrl("PL_city_life")).toBe("https://www.youtube.com/playlist?list=PL_city_life");
+  });
+
+  it("shows a playlist's Shorts, newest first, and no playlist without Shorts", async () => {
+    vi.stubEnv("YOUTUBE_API_KEY", "test-key");
+    const requests = youtube();
+    const older = { youtubeId: "short_older", title: "Snow & lights", publishedAt: "2026-12-24T09:57:00Z", url: "https://www.youtube.com/shorts/short_older" };
+    const threeMinutes = { youtubeId: "short_3mins", title: "Exactly 3 minutes", publishedAt: "2026-12-19T09:00:00Z", url: "https://www.youtube.com/shorts/short_3mins" };
+    expect(await channelPlaylists(15)).toEqual([{ id: "PL_city_life", title: "City Life", videos: [older, threeMinutes] }]);
+    expect((await channelPlaylists(1))[0].videos).toEqual([older]);
+    // An empty playlist costs no call.
+    expect(requests.some((r) => r.url.searchParams.get("playlistId") === "PL_empty")).toBe(false);
+    expect(requests.every((r) => r.key === "test-key" && !r.url.href.includes("test-key"))).toBe(true);
+  });
+
+  it("goes on without a playlist that fails", async () => {
+    vi.stubEnv("YOUTUBE_API_KEY", "test-key");
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    youtube({ broken: "PL_interviews" });
+    expect((await channelPlaylists(15)).map((p) => p.title)).toEqual(["City Life"]);
+    expect(log.mock.calls).toEqual([["Error: YouTube API playlistItems 404 playlistNotFound. Leaving out one playlist."]]);
+  });
+
+  it("is left out without a key, or when YouTube fails", async () => {
+    vi.stubEnv("YOUTUBE_API_KEY", "");
+    const requests = youtube();
+    expect(await channelPlaylists(15)).toEqual([]);
+    expect(requests).toEqual([]);
+    vi.stubEnv("YOUTUBE_API_KEY", "test-key");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    youtube({ api: 403 });
+    expect(await channelPlaylists(15)).toEqual([]);
+    youtube({ broken: shortsId });
+    expect(await channelPlaylists(15)).toEqual([]);
   });
 });
 

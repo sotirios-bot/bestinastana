@@ -29,7 +29,7 @@ export function guidesText(locale?: Locale): GuidesText {
   return (locale === "ru" ? GUIDES_RU : locale === "zh" ? GUIDES_ZH : null) ?? GUIDES_EN;
 }
 
-export { CLIMATE, DOCS, GUIDES_CHECKED, OTHER_AREAS, SPOTS, STAY_AREAS, spotById } from "./astana/guides";
+export { CLIMATE, DOCS, GUIDES_CHECKED, HOME_DAY_TRIP, OTHER_AREAS, SPOTS, STAY_AREAS, spotById } from "./astana/guides";
 export { PHOTOS } from "./astana/photos";
 export type { CityFacts, GuidesText, NeighbourhoodSeed, Photo, SpotData, SpotText } from "./types";
 export { CITY_FACTS };

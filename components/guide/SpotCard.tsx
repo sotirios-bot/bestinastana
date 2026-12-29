@@ -10,7 +10,7 @@ import { distanceM, formatDistance } from "@/lib/ui/maps";
 const KIND_EMOJI: Record<SpotData["kind"], string> = { city: "🏙️", trip: "🚙" };
 
 /** One sight or day trip: a photo, what it is, a few facts, directions. The number matches its pin on the map. */
-export function SpotCard({ spot, text, n, color, photo, t, downtown, children }: {
+export function SpotCard({ spot, text, n, color, photo, t, downtown, weather, children }: {
   spot: SpotData;
   text: SpotText;
   /** Its number on the map, if it has a pin. */
@@ -20,6 +20,8 @@ export function SpotCard({ spot, text, n, color, photo, t, downtown, children }:
   t: Translator;
   /** City centre, for "x km from the centre". */
   downtown: { lat: number; lng: number };
+  /** Its live weather, under the summary (SpotWeather). */
+  weather?: React.ReactNode;
   /** Extra content under the facts (booking links). */
   children?: React.ReactNode;
 }) {
@@ -43,6 +45,7 @@ export function SpotCard({ spot, text, n, color, photo, t, downtown, children }:
         <p className="mt-3 text-lg leading-relaxed">
           <Emphasis text={text.summary} />
         </p>
+        {weather}
         {text.facts && text.facts.length > 0 && (
           <dl className="mt-4 grid gap-x-6 gap-y-3 rounded-2xl bg-cream p-4 sm:grid-cols-2">
             {text.facts.map((f) => (

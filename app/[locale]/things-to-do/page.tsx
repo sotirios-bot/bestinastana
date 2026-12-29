@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
+import { Daylight } from "@/components/guide/Daylight";
 import { RelatedGuides } from "@/components/guide/RelatedGuides";
 import { SpotCard } from "@/components/guide/SpotCard";
 import { GuideMap, type MapItem } from "@/components/map/GuideMap";
@@ -12,7 +14,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { GUIDES_CHECKED, guidesText, PHOTOS, SPOTS } from "@/content";
 import { getHref } from "@/lib/city/links";
-import { getCity, getLocale, getT } from "@/lib/city/server";
+import { getCity, getCityName, getLocale, getT } from "@/lib/city/server";
 import { LANGUAGE_TAG } from "@/lib/i18n/locales";
 import { pageAlternates } from "@/lib/seo/alternates";
 import { breadcrumbs, guideJsonLd } from "@/lib/seo/jsonld";
@@ -31,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ThingsToDoPage() {
-  const [city, locale, t, href] = await Promise.all([getCity(), getLocale(), getT(), getHref()]);
+  const [city, locale, t, href, cityName] = await Promise.all([getCity(), getLocale(), getT(), getHref(), getCityName()]);
   const text = guidesText(locale);
   const page = text.thingsToDo;
   const downtown = { lng: city.map.center[0], lat: city.map.center[1] };
@@ -58,6 +60,10 @@ export default async function ThingsToDoPage() {
         ]}
       />
       <PageHero crumbs={[{ name: t("nav.home"), href: href("/") }, { name: page.title }]} emoji="🎡" title={page.title} lead={page.lead} photo={PHOTOS.baiterek} photoAlt={text.spots.baiterek.name}>
+        {/* Live parts sit in Suspense: when a live service fails, its short-lived answer is filled in at request time. */}
+        <Suspense fallback={null}>
+          <Daylight lat={downtown.lat} lng={downtown.lng} timeZone={city.timezone} cityName={cityName} t={t} />
+        </Suspense>
         <QuickLinks
           label={t("guide.onThisPage")}
           items={[{ href: "#map", label: t("guide.map"), emoji: "🗺️" }, ...GROUPS.map((g) => ({ href: `#${g.kind}`, label: page.groups[g.kind], emoji: g.emoji })), { href: "#trip", label: page.groups.trip, emoji: "🚙" }]}
